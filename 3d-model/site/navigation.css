@@ -1,0 +1,153 @@
+#list {
+  padding: 4px 9px 16px;
+  scroll-padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #d3d5de transparent;
+}
+#list button, .search-dialog [role=option] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 33px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: #393b46;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+#list > button {
+  min-height: 28px;
+  gap: 4px;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 570;
+}
+#list > button:not(:first-child) { margin-top: 13px }
+#list svg, .search-dialog svg {
+  flex: none;
+  color: var(--muted);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#list .nav-chevron {
+  width: 13px;
+  height: 13px;
+  margin-left: -3px;
+  stroke-width: 2.2;
+  color: #858893;
+}
+#list > button .nav-chevron { margin-left: 0 }
+#list [aria-expanded=true] .nav-chevron { transform: rotate(90deg) }
+#list .angles {
+  margin: 1px 0 3px 17px;
+  border-left: 1px solid #dfe1e8;
+  padding-left: 6px;
+}
+#list .angles button { font-weight: 410; color: #535662 }
+#list .nav-number, .search-dialog .nav-number {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  font: 11px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0;
+}
+#list button:hover { background: #eaecef }
+#list button[aria-current], .search-dialog [aria-selected=true],
+#list button[aria-expanded=false]:has(+ [hidden] [aria-current]) {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 580;
+}
+#list :is([aria-current], [aria-expanded=false]:has(+ [hidden] [aria-current])) > *,
+.search-dialog [aria-selected=true] > * { color: inherit }
+
+.search-dialog {
+  width: min(540px, 100vw - 24px);
+  max-width: none;
+  margin: min(16dvh, 160px) auto auto;
+  padding: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #1d20301a;
+  border-radius: 14px;
+  color: var(--ink);
+  box-shadow: 0 22px 72px #11142e2e, 0 4px 12px #11142e0e;
+}
+.search-dialog::backdrop { background: #17192c40; backdrop-filter: blur(3px) }
+.search-dialog .search-input {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 16px;
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.search-dialog .search-input svg { width: 19px; height: 19px }
+.search-dialog input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.search-dialog input::placeholder { color: #888b97 }
+.search-dialog button, .search-dialog kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  padding: 2px 5px;
+  color: var(--muted);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 1px 1px #1213230a;
+  font: 11px/1.2 system-ui, sans-serif;
+}
+.search-dialog button { min-height: 24px; padding-inline: 7px }
+.search-dialog button:hover { color: var(--ink); background: #f5f6f9 }
+.search-dialog [role=listbox] {
+  max-height: min(52dvh, 398px);
+  padding: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 6px;
+  scrollbar-width: thin;
+}
+.search-dialog [role=listbox]:empty { display: none }
+.search-dialog [role=option] { cursor: pointer; min-height: 38px }
+.search-dialog .search-floor {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.search-dialog .nav-number { margin-left: 0; min-width: 43px; text-align: right }
+.search-dialog [role=status] { margin: 0; padding: 36px; text-align: center; color: var(--muted) }
+.search-dialog .search-tips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: #fafbfc;
+  color: var(--muted);
+  font-size: 12px;
+}
+.search-dialog kbd:nth-child(2) { margin-left: -3px }
+.search-dialog kbd:last-child { margin-left: 10px }
+@media (max-width: 540px), (max-height: 480px) {
+  .search-dialog { margin-top: 12px }
+  .search-dialog .search-tips, .search-dialog .search-floor { display: none }
+  .search-dialog .nav-number { margin-left: auto }
+  .search-dialog [role=option] { min-height: 44px }
+}

@@ -1,0 +1,13 @@
+# Keep local documents and model sources out of the gallery repository.
+# Stage new gallery assets only from the list in publish_gallery.py.
+/*
+!/.gitignore
+!/.gitattributes
+!/strip_render_path.py
+!/README.md
+!/publish_gallery.py
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/pages.yml

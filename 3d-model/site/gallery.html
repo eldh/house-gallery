@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klippvägen 10 · House gallery</title>
+  <style>/* styles */</style>
+</head>
+<body>
+  <aside id="sidebar" aria-label="Gallery navigation">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="7" fill="currentColor" stroke="none"/>
+        <path stroke="white" d="M5.5 11 14 6l8.5 5v9.5h-17zM10 20.5V13l8.5-5M14.5 20.5v-5H19v5"/>
+      </svg>
+      Klippvägen 10
+      <button class="icon-button mobile" id="dismiss" aria-label="Close navigation"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M5 15 15 5"/></svg></button>
+    </div>
+    <button id="search" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k /">
+      <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.5 4.5"/></svg>
+      Search views <kbd id="search-key">⌘ K</kbd>
+    </button>
+    <nav id="list" aria-label="Rooms and views"></nav>
+    <footer>
+      <button id="files" aria-haspopup="dialog"><svg viewBox="0 0 20 20"><path d="M2 5q0-1.5 1.5-1.5H8l2 2h6.5Q18 5.5 18 7v8q0 1.5-1.5 1.5h-13Q2 16.5 2 15zM2 8h16"/></svg>Files</button>
+      <button id="shortcuts" aria-haspopup="dialog" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 20 20"><rect x="1" y="4" width="18" height="12" rx="2"/><path d="M4.5 7.5h.2m3.45 0h.2m3.45 0h.2m3.45 0h.2M4.5 10h.2m3.45 0h.2m3.45 0h.2m3.45 0h.2M7 13h6"/></svg></button>
+    </footer>
+  </aside>
+  <div id="shade" hidden></div>
+  <main>
+    <header class="topbar">
+      <div class="crumbs">
+        <button id="toggle" class="icon-button" aria-label="Toggle sidebar" aria-controls="sidebar" title="Toggle sidebar ([)">
+          <svg viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="2.3"/><path d="M8 3v14"/></svg>
+        </button>
+        <span class="divider"></span>
+        <label id="filter">
+          <select id="floor" aria-label="Filter by area"><option value="">All views</option></select>
+          <svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg>
+        </label>
+        <span id="location"></span>
+      </div>
+      <div class="tools">
+        <div id="compare-controls"></div>
+        <div id="state-switch" class="segmented" role="group" aria-label="House">
+          <button data-state="current">Current</button><button data-state="new">Planned</button>
+        </div>
+        <label class="control" id="furniture">
+          <svg viewBox="0 0 20 20"><path d="M4 10V6q0-2 2-2h8q2 0 2 2v4M2 13.5v-3a1.5 1.5 0 0 1 3 0V12h10v-1.5a1.5 1.5 0 0 1 3 0v3q0 1.5-1.5 1.5h-13Q2 15 2 13.5ZM4 15v2m12-2v2"/></svg>
+          <select id="furnishing" aria-label="Furniture"><option value="furnished">Furnished</option><option value="empty">Empty</option></select>
+          <svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg>
+        </label>
+        <a id="compare" class="control" title="Compare (C)" aria-label="Compare">
+          <svg viewBox="0 0 20 20"><path d="M7 4H3q-1 0-1 1v10q0 1 1 1h4m6-12h4q1 0 1 1v10q0 1-1 1h-4M10 2v16"/></svg>
+          <span>Compare</span>
+        </a>
+        <a id="gallery" class="control" title="Return to gallery (C)" aria-label="Return to gallery" hidden><svg viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg><span>Gallery</span></a>
+      </div>
+    </header>
+    <div class="workspace">
+      <div class="heading">
+        <h1 id="title" aria-live="polite" aria-atomic="true"></h1>
+        <div class="actions">
+          <select id="drawing" class="control" aria-label="Plan format" hidden>
+            <option value="">3D view</option><option value="-labelled">Room numbers</option>
+            <option value="drawing">Drawing (PNG)</option><option value="svg">Drawing (SVG)</option>
+          </select>
+          <div id="compare-layout"></div>
+          <div id="image-tools">
+            <a id="download" class="icon-button" download aria-label="Download image" title="Download image"><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2q0 2 2 2h10q2 0 2-2v-2"/></svg></a>
+            <a id="full" class="icon-button" target="_blank" rel="noopener" aria-label="Open original in new tab" title="Open original in new tab"><svg viewBox="0 0 20 20"><path d="M11 3h6v6m0-6-8 8m-2-7H4q-1 0-1 1v11q0 1 1 1h11q1 0 1-1v-3"/></svg></a>
+            <span class="divider"></span>
+            <button id="expand" class="icon-button" aria-label="Open fullscreen" aria-keyshortcuts="f" title="Fullscreen (F)"><svg viewBox="0 0 20 20"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div id="stage">
+        <button id="photo" aria-label="Open image in fullscreen" aria-haspopup="dialog"><img id="image" alt="" draggable="false"></button>
+        <p id="error" role="alert" hidden>Cannot load this image. Select another view.</p>
+        <div id="comparison" hidden></div>
+      </div>
+      <div class="pager">
+        <button class="icon-button" id="previous" title="Previous view (←)" aria-label="Previous view"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button>
+        <div id="strip" role="group" aria-label="View thumbnails"></div>
+        <button class="icon-button" id="next" title="Next view (→)" aria-label="Next view"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button>
+        <span id="count"></span>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to view the gallery.</noscript>
+  </main>
+  <dialog class="panel" id="files-dialog" aria-labelledby="files-title">
+    <h2 id="files-title">Project files</h2>
+    <h3>Planned house</h3>
+    <section>
+      <a href="new-state/klippvagen-10-new.blend" download>Blender</a><a href="new-state/klippvagen-10-new.glb" download>GLB</a><a href="new-state/klippvagen-10-new.usdz" download>USDZ</a>
+      <a href="new-state/renders/index.html">Furnished gallery</a><a href="new-state/renders-unfurnished/index.html">Empty gallery</a>
+    </section>
+    <h3>Current house</h3>
+    <section>
+      <a href="current-state/klippvagen-10-current.blend" download>Blender</a><a href="current-state/klippvagen-10-current.glb" download>GLB</a><a href="current-state/klippvagen-10-current.usdz" download>USDZ</a>
+      <a href="current-state/renders/index.html">Furnished gallery</a><a href="current-state/renders-unfurnished/index.html">Empty gallery</a>
+    </section>
+    <!-- photo references -->
+    <p>Some dimensions are estimates.</p>
+  </dialog>
+  <dialog class="panel" id="shortcuts-dialog" aria-labelledby="keys-title">
+    <h2 id="keys-title">Keyboard shortcuts</h2>
+    <p>Previous or next view <span><kbd>←</kbd> <kbd>→</kbd></span></p>
+    <p>Change view in sidebar <span><kbd>↑</kbd> <kbd>↓</kbd></span></p>
+    <p>Collapse or expand a group <span><kbd>←</kbd> <kbd>→</kbd></span></p>
+    <p>First or last view <span><kbd>Home</kbd> <kbd>End</kbd></span></p>
+    <p>Search views <kbd>/</kbd></p>
+    <p>Toggle sidebar <kbd>[</kbd></p>
+    <p>Open fullscreen <kbd>F</kbd></p>
+    <p>Close viewer or menu <kbd>Esc</kbd></p>
+    <p>Switch house <kbd>P</kbd></p>
+    <p id="empty-key">Toggle furniture <kbd>E</kbd></p>
+    <p>Compare or return <kbd>C</kbd></p>
+    <p>Show shortcuts <kbd>?</kbd></p>
+  </dialog>
+  <script>/* scripts */</script>
+</body>
+</html>

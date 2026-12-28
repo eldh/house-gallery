@@ -1,0 +1,68 @@
+select.menu-source { display: none }
+.menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  min-width: 0;
+  gap: 6px;
+  border-radius: 6px;
+}
+.menu-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.menu-trigger svg { color: var(--muted) }
+.menu-trigger[aria-expanded=true] svg { transform: rotate(180deg) }
+#filter .menu-trigger svg, #furniture .menu-trigger svg { position: static }
+#filter, #furniture { cursor: pointer }
+#filter .menu-trigger { margin-inline: -5px; padding-inline: 5px }
+#filter .menu-trigger:is(:hover, [aria-expanded=true]) { background: #f3f4f7 }
+#furniture .menu-trigger { min-width: 92px; padding-right: 7px; outline: none }
+#furniture:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
+#furniture:has([aria-expanded=true]), .control.menu-trigger[aria-expanded=true] {
+  border-color: #b7b9d1;
+  background: #f8f9fc;
+  box-shadow: 0 0 0 2px #5356c910;
+}
+.control.menu-trigger { height: 32px; max-width: 100% }
+.menu-options {
+  position: fixed;
+  z-index: 4;
+  overflow: auto;
+  overscroll-behavior: contain;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  background: white;
+  border: 1px solid #191a2d1f;
+  border-radius: 10px;
+  box-shadow: 0 8px 26px #191a2d19, 0 2px 6px #191a2d0c;
+}
+.menu-options [role=option] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border-radius: 6px;
+  padding: 7px 9px;
+  color: #333541;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 450;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  user-select: none;
+}
+.menu-options [aria-selected=true] { color: var(--accent); font-weight: 550 }
+.menu-options svg { stroke-width: 2 }
+.menu-options .active { background: #f1f2f6 }
+.menu-options .active[aria-selected=true] { background: #eeeffe }
+.menu-options [aria-disabled] { color: #90929d; cursor: default }
+@container (max-width: 800px) {
+  #mode-trigger { padding-inline: 7px; gap: 4px; font-size: 12px }
+}
+@container (max-width: 560px) {
+  #furniture .menu-trigger { min-width: 80px }
+  #drawing-trigger { max-width: 132px }
+}
+@media (pointer: coarse) {
+  .menu-options [role=option] { min-height: 42px; font-size: 14px }
+}

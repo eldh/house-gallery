@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lower floor · Klippvägen 10</title>
+  <style>
+    body {
+      max-width: 1336px;
+      margin: auto;
+      padding: 0 20px 36px;
+      background: #faf9f6;
+      color: #202c27;
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header, nav, .pair { display: flex; align-items: center; flex-wrap: wrap; gap: 16px }
+    header { justify-content: space-between; padding: 18px 0; border-bottom: 1px solid #dedfd8 }
+    h1, h2 { margin: 0; font: 400 27px/1.2 Georgia, serif; letter-spacing: -.03em }
+    nav { font-size: 14px }
+    a { color: #265446; text-underline-offset: 4px }
+    a:focus-visible { outline: 3px solid #a9501d; outline-offset: 4px }
+    section { padding: 30px 0; text-align: center }
+    section + section { border-top: 1px solid #dedfd8 }
+    p { margin: 8px auto 18px; max-width: 70ch; color: #59645f }
+    .pair { justify-content: center }
+    .pair a { font-size: 14px; font-weight: 550; text-decoration: none }
+    .pair a:hover { text-decoration: underline }
+    img {
+      display: block;
+      height: min(440px, (100vw - 80px) / 3);
+      width: auto;
+      margin-bottom: 8px;
+      border-radius: 7px;
+    }
+    @media (max-width: 660px) {
+      .pair { flex-direction: column; gap: 22px }
+      .pair a { width: 100% }
+      img { width: 100%; height: auto }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Klippvägen 10 · Lower floor</h1>
+    <nav aria-label="Lower floor">
+      <a href="#plans">Floor plans</a>
+      <a href="../current-state/renders/index.html">Current render gallery</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Stair hall</h2>
+      <p>The bottom tread ends 30 mm before the door casing in the model. The photo gives no exact measurement.</p>
+      <div class="pair">
+        <a href="../../photo-32.jpg">
+          <img src="../../photo-32.jpg" alt="Door beside the foot of the stairs">
+          Photo 32
+        </a>
+        <a href="../current-state/renders/room-16.png">
+          <img src="../current-state/renders/room-16.png" alt="Model of the stair hall and door">
+          Room 16 · Current house
+        </a>
+      </div>
+      <p><a href="stairs-before-and-after.jpg">Before and after</a></p>
+    </section>
+    <section id="landing">
+      <h2>Stair landing</h2>
+      <p>The landing and the timber support along the upper flight meet the east wall. The centre post meets the upper floor edge.</p>
+      <div class="pair">
+        <a href="../current-state/renders/room-12-c.png">
+          <img src="../current-state/renders/room-12-c.png" alt="Stair rail and stained glass from the current hall">
+          From the hall · Current house
+        </a>
+        <a href="../new-state/renders/room-12-c.png">
+          <img src="../new-state/renders/room-12-c.png" alt="Stair rail and stained glass from the planned hall">
+          From the hall · Planned house
+        </a>
+      </div>
+      <p><a href="../../photo-25.jpg">Photo 25</a></p>
+    </section>
+    <section>
+      <h2>Shower and changing area</h2>
+      <p>The shower and bench face the sauna doorway. The window is on the left.</p>
+      <div class="pair">
+        <a href="../../photo-34.jpg">
+          <img src="../../photo-34.jpg" alt="Shower and bench opposite the sauna doorway">
+          Photo 34
+        </a>
+        <a href="../current-state/renders/room-04.png">
+          <img src="../current-state/renders/room-04.png" alt="Model of the shower and bench">
+          Room 4 · Current house
+        </a>
+      </div>
+    </section>
+    <section id="plans">
+      <h2>Lower floor plans</h2>
+      <p>In both layouts, the wall runs straight from the stairs to the north wall. The two segments stay aligned across the wider planned passage.</p>
+      <div class="pair">
+        <a href="../current-state/renders/floor-plan-lower.png">
+          <img src="../current-state/renders/floor-plan-lower.png" alt="Current lower floor plan">
+          Current house
+        </a>
+        <a href="../new-state/renders/floor-plan-lower.png">
+          <img src="../new-state/renders/floor-plan-lower.png" alt="Planned lower floor plan with the wider passage">
+          Planned house
+        </a>
+      </div>
+      <p><a href="../../floor-plan-02.jpg">Original floor plan</a> · <a href="../new-state/renders/room-16.png">Planned stair hall</a></p>
+    </section>
+  </main>
+</body>
+</html>

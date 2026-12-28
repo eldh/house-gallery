@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klippvägen 10 — renders</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f8f9fb; color: #202128; font: 14px/1.5 system-ui, sans-serif }
+header { padding: 28px 4vw 18px; border-bottom: 1px solid #e4e5eb; background: white }
+h1 { margin: 0 0 10px; font-size: 23px; letter-spacing: -.03em }
+header p { margin: 7px 0 }
+a { color: #4a4dc0; text-decoration: none }
+a:hover { text-decoration: underline }
+a:focus-visible { outline: 2px solid #5356c9; outline-offset: -2px }
+main { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 18px; padding: 24px 4vw 40px }
+figure { margin: 0; background: white; border: 1px solid #e4e5eb; border-radius: 10px; overflow: hidden }
+figure a { display: block; cursor: zoom-in }
+figure img { display: block; width: 100%; aspect-ratio: 1.5; object-fit: contain; background: #eeeef3 }
+figcaption { padding: 16px; display: grid; gap: 7px }
+figcaption span, small { color: #626574 }
+button { cursor: pointer; border: 0; font: inherit }
+svg { fill: none; stroke: currentColor; stroke-width: 1.65 }
+
+html:has(.lightbox[open]), body:has(.lightbox[open]) { overflow: hidden }
+.lightbox {
+  --lb-gap: clamp(12px, 1.8vw, 28px);
+  position: fixed; inset: 0; margin: 0; border: 0;
+  width: 100%; max-width: none; height: 100dvh; max-height: none;
+  padding: max(12px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+  background: #0c0d10; color: #f5f6f9; overflow: hidden; overscroll-behavior: none;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "caption nav actions" "stage stage stage";
+  gap: 12px; align-items: center;
+}
+.lightbox[open] { display: grid }
+.lightbox::backdrop { background: #0c0d10 }
+.lb-stage {
+  grid-area: stage; align-self: stretch; display: grid; place-items: center;
+  container-type: size; overflow: hidden; user-select: none; touch-action: pinch-zoom;
+}
+.lb-stage img {
+  display: block; width: min(100cqw, 100cqh * var(--lb-ratio, 1)); height: auto;
+  max-height: 100cqh; object-fit: contain; cursor: zoom-in;
+}
+.lb-enlarged img { cursor: grab }
+.lb-enlarged img:active { cursor: grabbing }
+.lb-enlarged .lb-plus { display: none }
+.lb-caption {
+  grid-area: caption; margin-left: var(--lb-gap); display: grid; gap: 2px;
+  font-size: 13px; line-height: 1.4; pointer-events: none;
+}
+.lb-caption > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#lb-title { font-size: 14px; font-weight: 550; letter-spacing: -.01em }
+.lb-subtitle { color: #a4a8b3 }
+.lb-actions, .lb-nav { display: flex; align-items: center; gap: 6px }
+.lb-actions { grid-area: actions; justify-self: end; margin-right: var(--lb-gap) }
+.lb-nav {
+  grid-area: nav; justify-self: center; border-radius: 12px; padding: 2px;
+  background: #ffffff0a; box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.lb-count {
+  min-width: 56px; text-align: center; font-size: 13px;
+  font-variant-numeric: tabular-nums; color: #c9cbd2;
+}
+.lightbox button {
+  display: flex; justify-content: center; align-items: center; gap: 4px;
+  padding: 0 8px; min-width: 36px; min-height: 36px; border-radius: 10px;
+  color: #dbdce3; background: transparent;
+}
+.lightbox button:hover { color: white; background: #ffffff15 }
+.lightbox button:focus-visible { outline: 2px solid #c1ccff; outline-offset: 2px }
+.lightbox button:disabled { opacity: .4; cursor: default }
+.lightbox svg { width: 20px; height: 20px; stroke-linecap: round; stroke-linejoin: round }
+.lightbox kbd { background: transparent; border: 0; padding: 0; font-family: inherit; font-size: 12px; color: #a4a8b3 }
+@media (max-width: 720px) and (orientation: portrait), (max-width: 480px) {
+  .lightbox {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "caption actions" "stage stage" "nav nav";
+  }
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .lightbox kbd { display: none }
+  .lightbox button { min-width: 44px; min-height: 44px }
+  .lb-actions { gap: 0 }
+}
+@media (max-height: 500px) {
+  .lightbox { padding-block: 4px; row-gap: 4px }
+  .lb-caption { gap: 0; font-size: 12px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: lb-appear .14s ease-out }
+  .lightbox button { transition: color .12s, background-color .12s }
+  @keyframes lb-appear { from { opacity: 0 } }
+}
+
+</style>
+<header><h1>Klippvägen 10</h1><p><a href="../../index.html">All views</a> · <a href="../../compare/index.html">Compare views</a> · <a href="../../compare/lower-floor.html">Lower floor photos and plans</a> · <a href="../../current-state/renders/index.html">Current: furnished</a> · <a href="../../current-state/renders-unfurnished/index.html">Current: empty rooms</a> · <a href="../renders/index.html">Planned: furnished</a></p><p>27 completed views. Select an image for its full size. Dimensions include estimates. See the <a href="../../README.md">model notes</a>.</p><p><a href="contact-sheet.jpg">Contact sheet</a> · <a href="render-manifest.json">Render settings</a></p><p><a href="floor-plan-lower.svg">new / floor-plan-lower.svg</a> · <a href="floor-plan-lower.png">new / floor-plan-lower.png</a> · <a href="floor-plan-upper.svg">new / floor-plan-upper.svg</a> · <a href="floor-plan-upper.png">new / floor-plan-upper.png</a></p></header>
+<main><figure><a href="room-01.png"><img loading="lazy" src="room-01.png" alt="room-01 | new | unfurnished"></a><figcaption><strong>room-01 | new | unfurnished</strong><span>Room 1 · Guest room and yoga space</span><small>1500 x 1000 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-02-d.png"><img loading="lazy" src="room-02-d.png" alt="room-02-d | new | unfurnished"></a><figcaption><strong>room-02-d | new | unfurnished</strong><span>Open coat rails and shoe shelves towards the garden door</span><small>1520 x 1307 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-02-e.png"><img loading="lazy" src="room-02-e.png" alt="room-02-e | new | unfurnished"></a><figcaption><strong>room-02-e | new | unfurnished</strong><span>Room 2 tiles at the bathroom door and the transition to the stair hall</span><small>1350 x 1060 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-02-f.png"><img loading="lazy" src="room-02-f.png" alt="room-02-f | new | unfurnished"></a><figcaption><strong>room-02-f | new | unfurnished</strong><span>Open Elfa shelves and trays from the garden entrance</span><small>1520 x 1459 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-02.png"><img loading="lazy" src="room-02.png" alt="room-02 | new | unfurnished"></a><figcaption><strong>room-02 | new | unfurnished</strong><span>Room 2 from the bathroom door to the garden entrance</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-03-b.png"><img loading="lazy" src="room-03-b.png" alt="room-03-b | new | unfurnished"></a><figcaption><strong>room-03-b | new | unfurnished</strong><span>Allrum and hearth</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-03.png"><img loading="lazy" src="room-03.png" alt="room-03 | new | unfurnished"></a><figcaption><strong>room-03 | new | unfurnished</strong><span>allrum / gillestuga, looking east</span><small>1000 x 732 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-04.png"><img loading="lazy" src="room-04.png" alt="room-04 | new | unfurnished"></a><figcaption><strong>room-04 | new | unfurnished</strong><span>Planned workshop, across the removed partitions</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-05.png"><img loading="lazy" src="room-05.png" alt="room-05 | new | unfurnished"></a><figcaption><strong>room-05 | new | unfurnished</strong><span>tvattstuga</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-06.png"><img loading="lazy" src="room-06.png" alt="room-06 | new | unfurnished"></a><figcaption><strong>room-06 | new | unfurnished</strong><span>WC / dusch</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-07.png"><img loading="lazy" src="room-07.png" alt="room-07 | new | unfurnished"></a><figcaption><strong>room-07 | new | unfurnished</strong><span>Computer room · Blue Hour</span><small>1500 x 1000 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-08.png"><img loading="lazy" src="room-08.png" alt="room-08 | new | unfurnished"></a><figcaption><strong>room-08 | new | unfurnished</strong><span>bedroom north-west</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-09.png"><img loading="lazy" src="room-09.png" alt="room-09 | new | unfurnished"></a><figcaption><strong>room-09 | new | unfurnished</strong><span>bedroom middle</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-10-a.png"><img loading="lazy" src="room-10-a.png" alt="room-10-a | new | unfurnished"></a><figcaption><strong>room-10-a | new | unfurnished</strong><span>kitchen seen from the dining end</span><small>1300 x 910 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-10-b.png"><img loading="lazy" src="room-10-b.png" alt="room-10-b | new | unfurnished"></a><figcaption><strong>room-10-b | new | unfurnished</strong><span>matplats / dining end, towards the garden</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-10-c.png"><img loading="lazy" src="room-10-c.png" alt="room-10-c | new | unfurnished"></a><figcaption><strong>room-10-c | new | unfurnished</strong><span>kitchen, towards the fridge/freezer and pantry on the bearing wall</span><small>1300 x 910 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-10-d.png"><img loading="lazy" src="room-10-d.png" alt="room-10-d | new | unfurnished"></a><figcaption><strong>room-10-d | new | unfurnished</strong><span>Superellips B612 and six Sjuan chairs in the planned kitchen</span><small>1450 x 1131 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-11-a.png"><img loading="lazy" src="room-11-a.png" alt="room-11-a | new | unfurnished"></a><figcaption><strong>room-11-a | new | unfurnished</strong><span>vardagsrum, towards the windows</span><small>1000 x 653 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-12-b.png"><img loading="lazy" src="room-12-b.png" alt="room-12-b | new | unfurnished"></a><figcaption><strong>room-12-b | new | unfurnished</strong><span>Entrance and stained glass from the hall (photo 20)</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-12-c.png"><img loading="lazy" src="room-12-c.png" alt="room-12-c | new | unfurnished"></a><figcaption><strong>room-12-c | new | unfurnished</strong><span>Stair rail and entrance door handle from the hall (photo 18)</span><small>1250 x 834 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-12.png"><img loading="lazy" src="room-12.png" alt="room-12 | new | unfurnished"></a><figcaption><strong>room-12 | new | unfurnished</strong><span>hall and entre from the living-room door</span><small>1300 x 806 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-13.png"><img loading="lazy" src="room-13.png" alt="room-13 | new | unfurnished"></a><figcaption><strong>room-13 | new | unfurnished</strong><span>badrum</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-14.png"><img loading="lazy" src="room-14.png" alt="room-14 | new | unfurnished"></a><figcaption><strong>room-14 | new | unfurnished</strong><span>bedroom south-west / office</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-15.png"><img loading="lazy" src="room-15.png" alt="room-15 | new | unfurnished"></a><figcaption><strong>room-15 | new | unfurnished</strong><span>balcony</span><small>1000 x 667 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="room-16.png"><img loading="lazy" src="room-16.png" alt="room-16 | new | unfurnished"></a><figcaption><strong>room-16 | new | unfurnished</strong><span>Room 16 at the foot of the stairs, facing the passage in room 2</span><small>1100 x 734 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="topdown-lower-floor-labelled.png"><img loading="lazy" src="topdown-lower-floor-labelled.png" alt="topdown-lower-floor | new | unfurnished"></a><figcaption><strong>topdown-lower-floor | new | unfurnished</strong><span>lower-floor plan (also writes -labelled.png)</span><small>1800 x 1080 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure><figure><a href="topdown-upper-floor-labelled.png"><img loading="lazy" src="topdown-upper-floor-labelled.png" alt="topdown-upper-floor | new | unfurnished"></a><figcaption><strong>topdown-upper-floor | new | unfurnished</strong><span>upper-floor plan (also writes -labelled.png with room numbers and door marks)</span><small>1800 x 1080 | 48 samples | Metal: Apple M4 Pro (GPU - 20 cores)</small></figcaption></figure></main>
+<script>
+function createLightbox({ getPhoto, step }) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.setAttribute("aria-labelledby", "lb-title");
+  dialog.innerHTML = `
+    <div class="lb-caption" aria-live="polite" aria-atomic="true">
+      <strong id="lb-title"></strong>
+      <span class="lb-subtitle"></span>
+    </div>
+    <div class="lb-actions">
+      <button class="lb-zoom" aria-label="Zoom in" title="Zoom in">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6"/>
+          <path class="lb-plus" d="M10.5 7.5v6"/>
+        </svg>
+      </button>
+      <button class="lb-close" aria-label="Close" title="Close (Esc)" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        <kbd>Esc</kbd>
+      </button>
+    </div>
+    <div class="lb-stage">
+      <img alt="" draggable="false">
+      <p role="alert" hidden>The browser cannot open this image. Select another view.</p>
+    </div>
+    <div class="lb-nav">
+      <button class="lb-prev" aria-label="Previous view" title="Previous view (←)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+      </button>
+      <span class="lb-count"></span>
+      <button class="lb-next" aria-label="Next view" title="Next view (→)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+      </button>
+    </div>`;
+  document.body.append(dialog);
+  const find = selector => dialog.querySelector(selector);
+  const stage = find(".lb-stage"), image = find("img"), zoom = find(".lb-zoom");
+  let side, opener, drag, moved, enlarged = false, x = 0, y = 0;
+
+  function pan(dx, dy) {
+    const clamp = (value, limit) => Math.sign(value) * Math.max(0, Math.min(Math.abs(value), limit));
+    x = clamp(dx, image.clientWidth - stage.clientWidth / 2);
+    y = clamp(dy, image.clientHeight - stage.clientHeight / 2);
+    image.style.transform = `translate(${x}px, ${y}px) scale(2)`;
+  }
+
+  function setZoom(on, point) {
+    enlarged = on;
+    dialog.classList.toggle("lb-enlarged", on);
+    zoom.title = on ? "Zoom out" : "Zoom in";
+    zoom.setAttribute("aria-label", zoom.title);
+    if (on) {
+      const rect = stage.getBoundingClientRect();
+      pan(point ? rect.left + rect.width / 2 - point.clientX : 0,
+          point ? rect.top + rect.height / 2 - point.clientY : 0);
+    } else {
+      image.style.transform = "";
+      x = y = 0;
+    }
+  }
+
+  function refresh() {
+    if (!dialog.open) return;
+    const photo = getPhoto(side);
+    drag = null;
+    setZoom(false);
+    find("#lb-title").textContent = photo.title;
+    find(".lb-subtitle").textContent = photo.subtitle;
+    find(".lb-count").textContent = photo.count;
+    find("[role=alert]").hidden = true;
+    image.alt = photo.alt;
+    image.src = photo.src;
+  }
+
+  function open(index = 0, trigger = document.activeElement) {
+    side = index;
+    opener = trigger;
+    dialog.showModal();
+    refresh();
+  }
+  const close = () => dialog.close();
+  dialog.onclose = () => {
+    if (!dialog.open) opener?.focus({ preventScroll: true });
+  };
+  image.onload = () => {
+    image.style.setProperty("--lb-ratio", image.naturalWidth / image.naturalHeight);
+    image.hidden = zoom.disabled = false;
+  };
+  image.onerror = () => {
+    image.hidden = zoom.disabled = true;
+    find("[role=alert]").hidden = false;
+  };
+  find(".lb-close").onclick = close;
+  find(".lb-prev").onclick = () => step(-1);
+  find(".lb-next").onclick = () => step(1);
+  zoom.onclick = () => setZoom(!enlarged);
+  dialog.onkeydown = event => {
+    event.stopPropagation();
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      step(event.key === "ArrowRight" ? 1 : -1);
+    }
+  };
+  dialog.onclick = event => {
+    if (event.target === dialog) close();
+  };
+  stage.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    event.target.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x, y };
+    moved = false;
+  };
+  stage.onpointermove = event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+    if (Math.hypot(dx, dy) > 5) moved = true;
+    if (enlarged && moved) pan(drag.x + dx, drag.y + dy);
+  };
+  stage.onpointerup = event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+    drag = null;
+    if (!enlarged && Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.5)) {
+      moved = true;
+      step(dx < 0 ? 1 : -1);
+    }
+  };
+  stage.onpointercancel = () => { drag = null; };
+  stage.onclick = event => {
+    if (moved) return;
+    if (event.target === image) setZoom(!enlarged, event);
+    else close();
+  };
+  window.addEventListener("resize", () => {
+    if (dialog.open && enlarged) pan(x, y);
+  });
+  return { open, refresh, isOpen: () => dialog.open, close };
+}
+
+const cards = [...document.querySelectorAll("figure a")];
+let position;
+const viewer = createLightbox({
+  getPhoto() {
+    const link = cards[position];
+    const title = link.querySelector("img").alt;
+    return {
+      src: link.href, alt: title, title,
+      subtitle: link.closest("figure").querySelector("figcaption span").textContent,
+      count: (position + 1) + " / " + cards.length
+    };
+  },
+  step(direction) {
+    position = (position + direction + cards.length) % cards.length;
+    viewer.refresh();
+  }
+});
+cards.forEach((link, index) => {
+  link.setAttribute("aria-haspopup", "dialog");
+  link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    position = index;
+    viewer.open(0, link);
+  };
+});
+
+</script></html>

@@ -1,0 +1,170 @@
+#compare-controls { min-width: 0 }
+#compare-controls select { max-width: min(100%, 200px) }
+#compare-layout button { white-space: nowrap }
+
+#comparison {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+#comparison p {
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+}
+#comparison #compare-error { color: #b03942 }
+
+.compare-fit {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  container: comparison / size;
+}
+#pair {
+  --ratio: 1.5;
+  --gap: 16px;
+  --available: calc(100cqh - 36px);
+  display: grid;
+  grid-template-areas: "left right" "before after";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 32px minmax(0, 1fr);
+  gap: 4px var(--gap);
+  width: min(100cqw, max(280px, var(--available) * var(--ratio) * 2 + var(--gap)));
+  max-height: 100cqh;
+}
+.compare-caption.before { grid-area: left }
+.compare-caption.after { grid-area: right }
+.compare-photo.before { grid-area: before }
+.compare-photo.after { grid-area: after }
+.compare-caption, .compare-expand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.compare-expand {
+  gap: 7px;
+  height: 32px;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 6px;
+}
+.compare-expand span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compare-expand::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #979aa7;
+}
+.after .compare-expand::before { background: var(--accent) }
+.compare-caption svg { width: 15px; height: 15px; color: var(--muted) }
+.compare-caption :is(button, a):hover svg { color: var(--accent) }
+#reference-nav {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#reference-nav button { width: 28px; height: 28px }
+#pair.reveal #reference-nav { margin-left: 6px }
+.compare-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  min-height: 0;
+  max-height: var(--available);
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--line);
+  cursor: zoom-in;
+}
+.compare-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#pair.reveal {
+  grid-template-areas: "left right" "both both";
+  width: min(100cqw, max(280px, var(--available) * var(--ratio)));
+}
+.reveal .compare-caption.after { justify-content: flex-end }
+#pair.reveal .compare-photo, #drag { grid-area: both }
+#pair.reveal .compare-photo.after { clip-path: inset(0 0 0 var(--split)) }
+#drag { position: relative; user-select: none; border-radius: 9px }
+#drag:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px }
+#slider {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+#slider::-webkit-slider-thumb { appearance: none; width: 1px; height: 100% }
+#slider::-webkit-slider-runnable-track { height: 100% }
+#slider::-moz-range-thumb { width: 1px; height: 100%; border: 0 }
+#drag::before, #drag span {
+  position: absolute;
+  pointer-events: none;
+  background: white;
+  box-shadow: 0 1px 5px #17183045;
+}
+#drag::before {
+  content: "";
+  inset-block: 0;
+  left: var(--split);
+  width: 2px;
+  transform: translateX(-50%);
+}
+#drag span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  left: clamp(19px, var(--split), 100% - 19px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+#drag svg { width: 20px; height: 20px }
+
+@container comparison (max-aspect-ratio: 1/1) {
+  #pair:not(.reveal) {
+    --available: calc((100cqh - 76px) / 2);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "left" "before" "right" "after";
+    grid-template-rows: 32px minmax(0, 1fr) 32px minmax(0, 1fr);
+    width: min(100cqw, max(180px, var(--available) * var(--ratio)));
+  }
+}
+@container comparison (max-width: 485px) {
+  #pair.reveal:has(#reference-nav:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #pair.reveal:has(#reference-nav:not([hidden])) .compare-caption a,
+  #pair.reveal #reference-nav span { display: none }
+}
+@media (max-width: 960px) {
+  #compare-layout span { display: none }
+  #compare-layout button { width: 32px; justify-content: center; padding: 0 }
+  #compare-controls select { max-width: min(100%, 145px); font-size: 12px; padding-inline: 5px }
+}

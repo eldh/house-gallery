@@ -1,0 +1,2081 @@
+{
+  "schema": 1,
+  "renders": {
+    "room-01.png": {
+      "file": "room-01.png",
+      "view": "room-01",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "1",
+      "floor": "lower",
+      "note": "arbetsrum / guest room, towards the garden window",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.63,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        2.0,
+        4.4,
+        1.35
+      ],
+      "target": [
+        1.9,
+        7.8,
+        1.0
+      ],
+      "view_settings": {
+        "sky": 0.2,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.55,
+        "room": "1",
+        "floor": "lower",
+        "cam": [
+          2.0,
+          4.4,
+          1.35
+        ],
+        "target": [
+          1.9,
+          7.8,
+          1.0
+        ],
+        "lens": 14,
+        "fill": [
+          1.55,
+          5.72,
+          2.0,
+          2.1,
+          40
+        ],
+        "note": "arbetsrum / guest room, towards the garden window",
+        "by_state": {
+          "new": {
+            "cam": [
+              1.765,
+              4.21,
+              1.24
+            ],
+            "target": [
+              1.765,
+              7.79,
+              0.91
+            ],
+            "lens": 15.7,
+            "fill": [
+              2.03,
+              5.86,
+              1.98,
+              1.38,
+              21
+            ],
+            "sky": 0.44,
+            "resx": 1500,
+            "note": "Room 1 · Guest room and yoga space"
+          }
+        }
+      },
+      "rendered_at": "2026-12-28T14:11:18.114261+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-01.png": "eb5a3110374027c33ca30068cae92f57d135dee8c2144c336383a5f74d065834"
+      }
+    },
+    "room-02.png": {
+      "file": "room-02.png",
+      "view": "room-02",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "2",
+      "floor": "lower",
+      "note": "groventre end of room 2, towards the garden door",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.92,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        4.35,
+        5.75,
+        1.35
+      ],
+      "target": [
+        4.5,
+        7.8,
+        1.1
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.55,
+        "room": "2",
+        "floor": "lower",
+        "cam": [
+          4.35,
+          5.75,
+          1.35
+        ],
+        "target": [
+          4.5,
+          7.8,
+          1.1
+        ],
+        "lens": 13,
+        "fill": [
+          4.3,
+          6.7,
+          1.6,
+          2.0,
+          50
+        ],
+        "note": "groventre end of room 2, towards the garden door",
+        "by_state": {
+          "new": {
+            "note": "Room 2 from the bathroom door to the garden entrance",
+            "cam": [
+              4.45,
+              2.7,
+              1.35
+            ],
+            "target": [
+              4.5,
+              7.8,
+              1.1
+            ],
+            "fill": [
+              4.25,
+              5.51,
+              1.34,
+              2.4,
+              42
+            ],
+            "exposure": 0.09,
+            "lamps": [
+              [
+                7.5,
+                5.8,
+                45
+              ]
+            ]
+          }
+        }
+      },
+      "rendered_at": "2026-12-28T14:11:22.123768+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-02.png": "87800828104da264deb874e278d1b77b64b83674dadaa866b1473d368661e0cb"
+      }
+    },
+    "room-02-b.png": {
+      "file": "room-02-b.png",
+      "view": "room-02-b",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "2",
+      "floor": "lower",
+      "note": "Original lower hall between the utility entrance and stair hall",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 4.78,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        4.65,
+        4.9,
+        1.4
+      ],
+      "target": [
+        5.2,
+        3.3,
+        1.1
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.55,
+        "room": "2",
+        "subroom": "2b",
+        "states": [
+          "current"
+        ],
+        "floor": "lower",
+        "cam": [
+          4.65,
+          4.9,
+          1.4
+        ],
+        "target": [
+          5.2,
+          3.3,
+          1.1
+        ],
+        "lens": 15,
+        "fill": [
+          4.3,
+          4.7,
+          1.6,
+          1.2,
+          40
+        ],
+        "note": "Original lower hall between the utility entrance and stair hall"
+      },
+      "rendered_at": "2026-12-28T14:11:26.983363+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-02-b.png": "931cb6ed61a3a3ef520945c2e9fed0a22a87c241f499e0b1a83e70a08692fff9"
+      }
+    },
+    "room-03.png": {
+      "file": "room-03.png",
+      "view": "room-03",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "3",
+      "floor": "lower",
+      "note": "allrum / gillestuga, looking east",
+      "width": 1000,
+      "height": 732,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 4.62,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        5.58,
+        5.97,
+        1.36
+      ],
+      "target": [
+        15.6,
+        5.97,
+        1.22
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.3,
+        "room": "3",
+        "floor": "lower",
+        "cam": [
+          5.58,
+          5.97,
+          1.36
+        ],
+        "target": [
+          15.6,
+          5.97,
+          1.22
+        ],
+        "lens": 15.8,
+        "fill": [
+          10.5,
+          6.0,
+          9,
+          3.2,
+          160
+        ],
+        "note": "allrum / gillestuga, looking east",
+        "by_state": {
+          "new": {
+            "room_03_spots": true,
+            "spot_w": 55,
+            "fill": [
+              10.5,
+              6.0,
+              9,
+              3.2,
+              55
+            ],
+            "exposure": 0.06
+          }
+        },
+        "aspect": 0.732
+      },
+      "rendered_at": "2026-12-28T14:11:31.698318+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-03.png": "141b123c234ddcf155a607e4832be70d715107f8affddfc811d433a397795e34"
+      }
+    },
+    "room-03-b.png": {
+      "file": "room-03-b.png",
+      "view": "room-03-b",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "3",
+      "floor": "lower",
+      "note": "Allrum seating area and hearth",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.87,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        10.3,
+        6.9,
+        1.33
+      ],
+      "target": [
+        13.23,
+        5.52,
+        1.02
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.25,
+        "room": "3",
+        "floor": "lower",
+        "cam": [
+          10.3,
+          6.9,
+          1.33
+        ],
+        "target": [
+          13.23,
+          5.52,
+          1.02
+        ],
+        "lens": 18,
+        "fill": [
+          12.15,
+          6.43,
+          5.6,
+          2.5,
+          75
+        ],
+        "note": "Allrum seating area and hearth",
+        "by_state": {
+          "new": {
+            "note": "Allrum and hearth",
+            "room_03_spots": true,
+            "spot_w": 55,
+            "fill": [
+              12.15,
+              6.43,
+              5.6,
+              2.5,
+              28
+            ],
+            "exposure": 0.05
+          }
+        }
+      },
+      "rendered_at": "2026-12-28T14:11:35.663827+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-03-b.png": "0f213129d7929ff3f80009c426a9d23fbb38cbb56c115d41a302e72f978bdc34"
+      }
+    },
+    "room-04.png": {
+      "file": "room-04.png",
+      "view": "room-04",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "4",
+      "floor": "lower",
+      "note": "View from the sauna doorway toward the shower and dressing bench (photo 34)",
+      "width": 1100,
+      "height": 1100,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 5.89,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        13.32,
+        1.35,
+        1.26
+      ],
+      "target": [
+        11.68,
+        1.16,
+        1.14
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.25,
+        "room": "4",
+        "floor": "lower",
+        "cam": [
+          13.32,
+          1.35,
+          1.26
+        ],
+        "target": [
+          11.68,
+          1.16,
+          1.14
+        ],
+        "lens": 16,
+        "fill": [
+          12.7,
+          1.1,
+          1.17,
+          1.43,
+          45
+        ],
+        "note": "View from the sauna doorway toward the shower and dressing bench (photo 34)",
+        "by_state": {
+          "new": {
+            "cam": [
+              14.7,
+              2.2,
+              1.35
+            ],
+            "target": [
+              11.6,
+              2.4,
+              1.0
+            ],
+            "fill": [
+              13.5,
+              2.1,
+              3.8,
+              3.4,
+              90
+            ],
+            "note": "Planned workshop, across the removed partitions"
+          },
+          "current": {
+            "cam": [
+              13.32,
+              1.35,
+              1.26
+            ],
+            "target": [
+              11.68,
+              1.16,
+              1.14
+            ],
+            "lens": 16,
+            "aspect": 1,
+            "resx": 1100,
+            "fill": [
+              12.7,
+              1.1,
+              1.17,
+              1.43,
+              45
+            ],
+            "exposure": 0.25,
+            "note": "View from the sauna doorway toward the shower and dressing bench (photo 34)"
+          }
+        },
+        "aspect": 1,
+        "resx": 1100
+      },
+      "rendered_at": "2026-12-28T14:11:41.626784+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-04.png": "52f6f389e4979717c2b9a25894c053383fe545d7600c6a2ba19e557a8b7a08b1"
+      }
+    },
+    "room-04-a.png": {
+      "file": "room-04-a.png",
+      "view": "room-04-a",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "4",
+      "floor": "lower",
+      "note": "Original south-east storage room",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.97,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        11.85,
+        3.25,
+        1.4
+      ],
+      "target": [
+        15.2,
+        3.0,
+        1.05
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.55,
+        "room": "4",
+        "subroom": "4a",
+        "states": [
+          "current"
+        ],
+        "floor": "lower",
+        "cam": [
+          11.85,
+          3.25,
+          1.4
+        ],
+        "target": [
+          15.2,
+          3.0,
+          1.05
+        ],
+        "lens": 15,
+        "fill": [
+          13.5,
+          3.1,
+          3.5,
+          1.4,
+          60
+        ],
+        "note": "Original south-east storage room"
+      },
+      "rendered_at": "2026-12-28T14:11:45.676458+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-04-a.png": "a9f3126397283e36672683f4efb030c6a04f09f3bb3766bd1188e50ba9e24c01"
+      }
+    },
+    "room-04-c.png": {
+      "file": "room-04-c.png",
+      "view": "room-04-c",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "4",
+      "floor": "lower",
+      "note": "Original sauna, from the doorway toward the benches",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.11,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        13.8,
+        1.75,
+        1.4
+      ],
+      "target": [
+        15.2,
+        0.65,
+        1.0
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.6,
+        "room": "4",
+        "subroom": "4c",
+        "states": [
+          "current"
+        ],
+        "floor": "lower",
+        "cam": [
+          13.8,
+          1.75,
+          1.4
+        ],
+        "target": [
+          15.2,
+          0.65,
+          1.0
+        ],
+        "lens": 14,
+        "fill": [
+          14.6,
+          1.2,
+          1.5,
+          1.2,
+          40
+        ],
+        "note": "Original sauna, from the doorway toward the benches"
+      },
+      "rendered_at": "2026-12-28T14:11:48.871733+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-04-c.png": "1679f5b34e112be477a1396c8a35da5fbc554a82a8f60ff840276cdb8e20a35c"
+      }
+    },
+    "room-05.png": {
+      "file": "room-05.png",
+      "view": "room-05",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "5",
+      "floor": "lower",
+      "note": "tvattstuga",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 4.1,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        7.7,
+        1.5,
+        1.35
+      ],
+      "target": [
+        11.4,
+        2.3,
+        1.0
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.0,
+        "room": "5",
+        "floor": "lower",
+        "cam": [
+          7.7,
+          1.5,
+          1.35
+        ],
+        "target": [
+          11.4,
+          2.3,
+          1.0
+        ],
+        "lens": 14,
+        "fill": [
+          9.5,
+          2.1,
+          3.5,
+          3.2,
+          90
+        ],
+        "note": "tvattstuga"
+      },
+      "rendered_at": "2026-12-28T14:11:53.042078+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-05.png": "5a2f5b99cb53387f53c198cb9dad083d955240a29d798bd565479e818db324bd"
+      }
+    },
+    "room-06.png": {
+      "file": "room-06.png",
+      "view": "room-06",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "6",
+      "floor": "lower",
+      "note": "WC / dusch",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 5.95,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        4.2,
+        2.2,
+        1.35
+      ],
+      "target": [
+        4.2,
+        0.3,
+        0.9
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": -0.45,
+        "room": "6",
+        "floor": "lower",
+        "cam": [
+          4.2,
+          2.2,
+          1.35
+        ],
+        "target": [
+          4.2,
+          0.3,
+          0.9
+        ],
+        "lens": 13,
+        "fill": [
+          4.2,
+          1.3,
+          1.4,
+          1.8,
+          50
+        ],
+        "note": "WC / dusch"
+      },
+      "rendered_at": "2026-12-28T14:11:59.080540+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-06.png": "f7194b5a2ad9ec9057bdc32b1581ecc5ed84d716e16b58e9e282ba370d5f3f4d"
+      }
+    },
+    "room-07.png": {
+      "file": "room-07.png",
+      "view": "room-07",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "7",
+      "floor": "lower",
+      "note": "forrad / datorrum",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.24,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        3.0,
+        3.75,
+        1.35
+      ],
+      "target": [
+        0.6,
+        0.8,
+        0.9
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.55,
+        "room": "7",
+        "floor": "lower",
+        "cam": [
+          3.0,
+          3.75,
+          1.35
+        ],
+        "target": [
+          0.6,
+          0.8,
+          0.9
+        ],
+        "lens": 13,
+        "fill": [
+          1.8,
+          2.1,
+          2.6,
+          3.2,
+          70
+        ],
+        "note": "forrad / datorrum",
+        "by_state": {
+          "new": {
+            "cam": [
+              3.17,
+              3.825,
+              1.21
+            ],
+            "target": [
+              0.86,
+              0.99,
+              0.905
+            ],
+            "lens": 16.6,
+            "fill": [
+              1.765,
+              1.49,
+              1.95,
+              0.9,
+              8
+            ],
+            "empty_emission": {
+              "Room 7 – Opal diffuser": [
+                1.0,
+                0.93,
+                0.84,
+                95
+              ]
+            },
+            "sky": 0.008,
+            "sun_int": 0,
+            "exposure": 0.45,
+            "resx": 1500,
+            "note": "Computer room · Blue Hour"
+          }
+        }
+      },
+      "rendered_at": "2026-12-28T14:12:02.404741+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-07.png": "41e44dfa2e0d66ae9b7c1527dc57d5fb1ca90ea11be700dc73260f8275f1ec48"
+      }
+    },
+    "room-08.png": {
+      "file": "room-08.png",
+      "view": "room-08",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "8",
+      "floor": "upper",
+      "note": "bedroom north-west",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.75,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        3.25,
+        4.45,
+        1.35
+      ],
+      "target": [
+        1.2,
+        7.8,
+        1.1
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.05,
+        "room": "8",
+        "floor": "upper",
+        "cam": [
+          3.25,
+          4.45,
+          1.35
+        ],
+        "target": [
+          1.2,
+          7.8,
+          1.1
+        ],
+        "lens": 14,
+        "fill": [
+          1.9,
+          6.0,
+          2.8,
+          3.2,
+          70
+        ],
+        "note": "bedroom north-west"
+      },
+      "rendered_at": "2026-12-28T14:12:06.229530+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-08.png": "39b1c75df92a9ce5af8ec2b415f37a9f1b7ea34ba914b806c2b0e8cf64a2822f"
+      }
+    },
+    "room-09.png": {
+      "file": "room-09.png",
+      "view": "room-09",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "9",
+      "floor": "upper",
+      "note": "bedroom middle",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 4.51,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        4.6,
+        4.4,
+        1.35
+      ],
+      "target": [
+        6.3,
+        7.8,
+        1.0
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.24,
+        "room": "9",
+        "floor": "upper",
+        "cam": [
+          4.6,
+          4.4,
+          1.35
+        ],
+        "target": [
+          6.3,
+          7.8,
+          1.0
+        ],
+        "lens": 14,
+        "fill": [
+          5.9,
+          6.0,
+          2.6,
+          3.2,
+          70
+        ],
+        "note": "bedroom middle"
+      },
+      "rendered_at": "2026-12-28T14:12:10.800208+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-09.png": "b2c82fdb3c67e8ef5a0ac2ae4e888079d838058d7bf65c3cad43f1803199c076"
+      }
+    },
+    "room-10-a.png": {
+      "file": "room-10-a.png",
+      "view": "room-10-a",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "10",
+      "floor": "upper",
+      "note": "Original kitchen, from the dining-room doorway toward the west counter",
+      "width": 1300,
+      "height": 910,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 6.2,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        11.97,
+        5.45,
+        1.39
+      ],
+      "target": [
+        7.76,
+        6.12,
+        1.17
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.5,
+        "room": "10",
+        "floor": "upper",
+        "cam": [
+          11.97,
+          5.45,
+          1.39
+        ],
+        "target": [
+          7.76,
+          6.12,
+          1.17
+        ],
+        "lens": 18,
+        "fill": [
+          9.8,
+          6.0,
+          4.0,
+          3.2,
+          90
+        ],
+        "note": "Original kitchen, from the dining-room doorway toward the west counter",
+        "kitchen_spots": false,
+        "aspect": 0.7,
+        "resx": 1300,
+        "samples": 60,
+        "by_state": {
+          "current": {
+            "cam": [
+              11.97,
+              5.45,
+              1.39
+            ],
+            "target": [
+              7.76,
+              6.12,
+              1.17
+            ],
+            "lens": 18,
+            "fill": [
+              9.8,
+              6.0,
+              4.0,
+              3.2,
+              90
+            ],
+            "kitchen_spots": false,
+            "exposure": 0.5,
+            "note": "Original kitchen, from the dining-room doorway toward the west counter"
+          }
+        }
+      },
+      "rendered_at": "2026-12-28T14:12:17.073774+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-10-a.png": "3a0d2c609e459cd29507e52d808b4573159c8f3b260cca4e4106b00551a78450"
+      }
+    },
+    "room-10-b.png": {
+      "file": "room-10-b.png",
+      "view": "room-10-b",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "10",
+      "floor": "upper",
+      "note": "matplats / dining end, towards the garden",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.98,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        13.55,
+        4.35,
+        1.35
+      ],
+      "target": [
+        14.15,
+        7.8,
+        1.1
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.55,
+        "room": "10",
+        "floor": "upper",
+        "cam": [
+          13.55,
+          4.35,
+          1.35
+        ],
+        "target": [
+          14.15,
+          7.8,
+          1.1
+        ],
+        "lens": 14,
+        "fill": [
+          14.05,
+          5.9,
+          2.8,
+          3.2,
+          70
+        ],
+        "note": "matplats / dining end, towards the garden"
+      },
+      "rendered_at": "2026-12-28T14:12:21.139556+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-10-b.png": "4b556a15a3b54ed262800b6ea92b52e935caf5b85e22326a76d717ef11aed51d"
+      }
+    },
+    "room-11-a.png": {
+      "file": "room-11-a.png",
+      "view": "room-11-a",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "11",
+      "floor": "upper",
+      "note": "vardagsrum, towards the windows",
+      "width": 1000,
+      "height": 653,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.67,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        13.94,
+        4.64,
+        1.27
+      ],
+      "target": [
+        13.62,
+        0.74,
+        1.02
+      ],
+      "view_settings": {
+        "sky": 0.29,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.3,
+        "room": "11",
+        "floor": "upper",
+        "cam": [
+          13.94,
+          4.64,
+          1.27
+        ],
+        "target": [
+          13.62,
+          0.74,
+          1.02
+        ],
+        "lens": 16.8,
+        "fill": [
+          12.1,
+          2.04,
+          3.2,
+          2.5,
+          62
+        ],
+        "note": "vardagsrum, towards the windows",
+        "aspect": 0.653
+      },
+      "rendered_at": "2026-12-28T14:12:24.885018+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-11-a.png": "38e08368d51c8617920b43c9db2a0953f8a44dcc6c8eab32f2f1a88b14bcfda5"
+      }
+    },
+    "room-12.png": {
+      "file": "room-12.png",
+      "view": "room-12",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "12",
+      "floor": "upper",
+      "note": "Original hall and entrance, from the living-room doorway",
+      "width": 1300,
+      "height": 806,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 6.1,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        9.65,
+        3.15,
+        1.55
+      ],
+      "target": [
+        5.6,
+        2.2,
+        0.8
+      ],
+      "view_settings": {
+        "sky": 0.35,
+        "sun_int": 0.35,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.3,
+        "room": "12",
+        "floor": "upper",
+        "cam": [
+          9.65,
+          3.15,
+          1.55
+        ],
+        "target": [
+          5.6,
+          2.2,
+          0.8
+        ],
+        "lens": 16.5,
+        "note": "Original hall and entrance, from the living-room doorway",
+        "lamps": [
+          [
+            4.8,
+            3.46,
+            34
+          ]
+        ],
+        "aspect": 0.62,
+        "resx": 1300,
+        "samples": 60,
+        "by_state": {
+          "current": {
+            "sky": 0.35,
+            "sun_int": 0.35,
+            "exposure": 0.3,
+            "fill": [
+              7.9,
+              2.4,
+              2.3,
+              3.4,
+              60
+            ],
+            "note": "Original hall and entrance, from the living-room doorway",
+            "lamps": [
+              [
+                4.8,
+                3.46,
+                34
+              ]
+            ]
+          }
+        },
+        "fill": [
+          7.9,
+          2.4,
+          2.3,
+          3.4,
+          60
+        ]
+      },
+      "rendered_at": "2026-12-28T14:12:31.062580+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-12.png": "1dc287dc6f4a0cab8bb7b0b9307b10e756d901ee49f0765a036942c1e5ce4df5"
+      }
+    },
+    "room-12-b.png": {
+      "file": "room-12-b.png",
+      "view": "room-12-b",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "12",
+      "floor": "upper",
+      "note": "Entrance and stained glass from the hall (photo 20)",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.65,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        8.17,
+        3.54,
+        1.045
+      ],
+      "target": [
+        7.95,
+        0.28,
+        1.01
+      ],
+      "view_settings": {
+        "sky": 0.35,
+        "sun_int": 0.35,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.25,
+        "room": "12",
+        "floor": "upper",
+        "cam": [
+          8.17,
+          3.54,
+          1.045
+        ],
+        "target": [
+          7.95,
+          0.28,
+          1.01
+        ],
+        "lens": 21.5,
+        "note": "Entrance and stained glass from the hall (photo 20)",
+        "fill": [
+          7.9,
+          2.4,
+          2.3,
+          3.4,
+          60
+        ]
+      },
+      "rendered_at": "2026-12-28T14:12:34.809254+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-12-b.png": "8679d00660c159f7e9b30cfea780049f3514a140ef0522fdd08eea7d97801da9"
+      }
+    },
+    "room-12-c.png": {
+      "file": "room-12-c.png",
+      "view": "room-12-c",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "12",
+      "floor": "upper",
+      "note": "Stair rail and entrance door handle from the hall (photo 18)",
+      "width": 1250,
+      "height": 834,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 7.41,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        9.38,
+        3.545,
+        1.05
+      ],
+      "target": [
+        6.74,
+        2.09,
+        1.015
+      ],
+      "view_settings": {
+        "sky": 0.35,
+        "sun_int": 0.35,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.12,
+        "room": "12",
+        "floor": "upper",
+        "cam": [
+          9.38,
+          3.545,
+          1.05
+        ],
+        "target": [
+          6.74,
+          2.09,
+          1.015
+        ],
+        "lens": 22.3,
+        "note": "Stair rail and entrance door handle from the hall (photo 18)",
+        "by_state": {
+          "current": {
+            "lamps": [
+              [
+                4.1,
+                3.45,
+                11
+              ],
+              [
+                6.05,
+                1.65,
+                26
+              ]
+            ]
+          }
+        },
+        "fill": [
+          7.9,
+          2.4,
+          2.3,
+          3.4,
+          60
+        ],
+        "resx": 1250,
+        "lamps": [
+          [
+            4.1,
+            3.45,
+            11
+          ],
+          [
+            6.05,
+            1.65,
+            26
+          ]
+        ]
+      },
+      "rendered_at": "2026-12-28T14:12:42.293674+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-12-c.png": "45fdbbfb1b9ae2ced8a8172bb6c7e2305751cda5810c5f7e621c4d9915647faa"
+      }
+    },
+    "room-13.png": {
+      "file": "room-13.png",
+      "view": "room-13",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "13",
+      "floor": "upper",
+      "note": "badrum",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 3.53,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        3.9,
+        2.6,
+        1.35
+      ],
+      "target": [
+        3.9,
+        0.3,
+        1.0
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": -0.35,
+        "room": "13",
+        "floor": "upper",
+        "cam": [
+          3.9,
+          2.6,
+          1.35
+        ],
+        "target": [
+          3.9,
+          0.3,
+          1.0
+        ],
+        "lens": 13,
+        "fill": [
+          3.8,
+          1.5,
+          2.0,
+          2.0,
+          60
+        ],
+        "note": "badrum"
+      },
+      "rendered_at": "2026-12-28T14:12:45.918613+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-13.png": "e13ef2b42c0aeecd1dc8d8f72e2955e8d6da9065d6202a310453de437203e749"
+      }
+    },
+    "room-14.png": {
+      "file": "room-14.png",
+      "view": "room-14",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "14",
+      "floor": "upper",
+      "note": "bedroom south-west / office",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 4.33,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        1.85,
+        3.85,
+        1.35
+      ],
+      "target": [
+        1.3,
+        0.3,
+        1.0
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.1,
+        "room": "14",
+        "floor": "upper",
+        "cam": [
+          1.85,
+          3.85,
+          1.35
+        ],
+        "target": [
+          1.3,
+          0.3,
+          1.0
+        ],
+        "lens": 14,
+        "fill": [
+          1.35,
+          2.1,
+          1.8,
+          3.2,
+          60
+        ],
+        "note": "bedroom south-west / office"
+      },
+      "rendered_at": "2026-12-28T14:12:50.328539+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-14.png": "692ac11b7bbcb9b16e0efc4d3325bb8d33341b1d0c1fab88cd546d959d2f08b3"
+      }
+    },
+    "room-15.png": {
+      "file": "room-15.png",
+      "view": "room-15",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "15",
+      "floor": "upper",
+      "note": "balcony",
+      "width": 1000,
+      "height": 667,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 2.84,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        8.9,
+        9.3,
+        1.42
+      ],
+      "target": [
+        15.65,
+        8.52,
+        1.23
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.13,
+        "room": "15",
+        "floor": "upper",
+        "cam": [
+          8.9,
+          9.3,
+          1.42
+        ],
+        "target": [
+          15.65,
+          8.52,
+          1.23
+        ],
+        "lens": 19,
+        "note": "balcony",
+        "floor_z": 2.72,
+        "fill": [
+          12.5,
+          9.0,
+          6.0,
+          1.5,
+          60
+        ]
+      },
+      "rendered_at": "2026-12-28T14:12:53.243804+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-15.png": "409bc5b4ff26766cf0fe375ddd7557aedef33fd66dedbfeb3dad0437ddd0544d"
+      }
+    },
+    "room-16.png": {
+      "file": "room-16.png",
+      "view": "room-16",
+      "state": "current",
+      "variant": null,
+      "kind": "room",
+      "unfurnished": true,
+      "profile": "final",
+      "room": "16",
+      "floor": "lower",
+      "note": "Lower stair hall and doorway beside the bottom tread (photo 32)",
+      "width": 1100,
+      "height": 734,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 4.3,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        6.58,
+        4.91,
+        1.3
+      ],
+      "target": [
+        5.08,
+        1.12,
+        1.11
+      ],
+      "view_settings": {
+        "sky": 0.12,
+        "sun_int": 0.12,
+        "sun_el": 42,
+        "sun_az": 170,
+        "exposure": 0.38,
+        "room": "16",
+        "floor": "lower",
+        "cam": [
+          6.58,
+          4.91,
+          1.3
+        ],
+        "target": [
+          5.08,
+          1.12,
+          1.11
+        ],
+        "lens": 18,
+        "fill": [
+          6.35,
+          3.54,
+          1.67,
+          1.34,
+          59
+        ],
+        "note": "Lower stair hall and doorway beside the bottom tread (photo 32)",
+        "aspect": 0.667,
+        "resx": 1100,
+        "lamps": [
+          [
+            4.24,
+            3.36,
+            26
+          ]
+        ],
+        "by_state": {
+          "new": {
+            "note": "Room 16 at the foot of the stairs, facing the passage in room 2"
+          }
+        }
+      },
+      "rendered_at": "2026-12-28T14:12:57.611343+00:00",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "room-16.png": "ead4ba42559ace67544154b312a04a536383b47c06e9e0d59129bf4eea8100ba"
+      }
+    },
+    "topdown-lower-floor.png": {
+      "file": "topdown-lower-floor.png",
+      "view": "topdown-lower-floor",
+      "state": "current",
+      "variant": null,
+      "kind": "plan",
+      "unfurnished": true,
+      "profile": "final",
+      "room": null,
+      "floor": "lower",
+      "note": "lower-floor plan (also writes -labelled.png)",
+      "width": 1800,
+      "height": 1080,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 6.77,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        7.95,
+        4.75,
+        40
+      ],
+      "target": [
+        7.95,
+        4.75,
+        0
+      ],
+      "view_settings": {
+        "type": "plan",
+        "floor": "lower",
+        "cam": [
+          7.95,
+          4.75,
+          40
+        ],
+        "target": [
+          7.95,
+          4.75,
+          0
+        ],
+        "ortho": 18.6,
+        "aspect": 0.6,
+        "resx": 1800,
+        "samples": 32,
+        "hide": [
+          "Labels",
+          "Roof and attic",
+          "Garage",
+          "Upper floor",
+          "Balcony"
+        ],
+        "sun_rot": [
+          12,
+          0,
+          200
+        ],
+        "note": "lower-floor plan (also writes -labelled.png)",
+        "labels": {
+          "new": {
+            "3": [
+              10.5,
+              6.2
+            ],
+            "1": [
+              1.8,
+              6.0
+            ],
+            "7": [
+              1.8,
+              2.1
+            ],
+            "5": [
+              9.4,
+              2.0
+            ],
+            "6": [
+              4.3,
+              1.3
+            ],
+            "2": [
+              4.205,
+              5.1
+            ],
+            "4": [
+              13.6,
+              2.1
+            ],
+            "16": [
+              5.9,
+              3.45
+            ]
+          },
+          "current": {
+            "3": [
+              10.5,
+              6.2
+            ],
+            "1": [
+              1.8,
+              6.0
+            ],
+            "7": [
+              1.8,
+              2.1
+            ],
+            "5": [
+              9.4,
+              2.0
+            ],
+            "6": [
+              4.3,
+              1.3
+            ],
+            "2a": [
+              4.3,
+              6.7
+            ],
+            "2b": [
+              4.3,
+              4.7
+            ],
+            "4a": [
+              13.6,
+              3.0
+            ],
+            "4b": [
+              12.95,
+              1.1
+            ],
+            "4c": [
+              14.6,
+              1.1
+            ],
+            "16": [
+              5.9,
+              3.45
+            ]
+          }
+        }
+      },
+      "rendered_at": "2026-12-28T14:13:04.447846+00:00",
+      "labelled_file": "topdown-lower-floor-labelled.png",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "topdown-lower-floor.png": "78660dc92b649b29551d12ed5d6d3c77ede2245fd4dde5beee92cde84d765663",
+        "topdown-lower-floor-labelled.png": "62b2bb497174410395983806c57f142483d8e16908ec092c96ffb2d4ec760f37"
+      }
+    },
+    "topdown-upper-floor.png": {
+      "file": "topdown-upper-floor.png",
+      "view": "topdown-upper-floor",
+      "state": "current",
+      "variant": null,
+      "kind": "plan",
+      "unfurnished": true,
+      "profile": "final",
+      "room": null,
+      "floor": "upper",
+      "note": "upper-floor plan (also writes -labelled.png with room numbers and door marks)",
+      "width": 1800,
+      "height": 1080,
+      "samples": 48,
+      "engine": "CYCLES",
+      "device": "Metal: Apple M4 Pro (GPU - 20 cores)",
+      "seconds": 6.22,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "camera": [
+        7.95,
+        4.75,
+        40
+      ],
+      "target": [
+        7.95,
+        4.75,
+        0
+      ],
+      "view_settings": {
+        "type": "plan",
+        "floor": "upper",
+        "cam": [
+          7.95,
+          4.75,
+          40
+        ],
+        "target": [
+          7.95,
+          4.75,
+          0
+        ],
+        "ortho": 18.6,
+        "aspect": 0.6,
+        "resx": 1800,
+        "samples": 32,
+        "hide": [
+          "Labels",
+          "Roof and attic",
+          "Garage"
+        ],
+        "sun_rot": [
+          12,
+          0,
+          200
+        ],
+        "note": "upper-floor plan (also writes -labelled.png with room numbers and door marks)",
+        "labels": {
+          "new": {
+            "8": [
+              1.8,
+              6.0
+            ],
+            "9": [
+              5.9,
+              6.0
+            ],
+            "14": [
+              1.35,
+              2.0
+            ],
+            "13": [
+              3.8,
+              1.5
+            ],
+            "11": [
+              12.4,
+              2.0
+            ],
+            "12": [
+              8.3,
+              3.4
+            ],
+            "15": [
+              7.95,
+              9.0
+            ],
+            "10": [
+              11.5,
+              6.2
+            ]
+          },
+          "current": {
+            "8": [
+              1.8,
+              6.0
+            ],
+            "9": [
+              5.9,
+              6.0
+            ],
+            "14": [
+              1.35,
+              2.0
+            ],
+            "13": [
+              3.8,
+              1.5
+            ],
+            "11": [
+              12.4,
+              2.0
+            ],
+            "12": [
+              8.3,
+              3.4
+            ],
+            "15": [
+              7.95,
+              9.0
+            ],
+            "10a": [
+              9.9,
+              6.2
+            ],
+            "10b": [
+              14.0,
+              6.0
+            ]
+          }
+        }
+      },
+      "rendered_at": "2026-12-28T14:13:10.804667+00:00",
+      "labelled_file": "topdown-upper-floor-labelled.png",
+      "rendered_from": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1",
+      "render_key": "b4bbfebac46f66a43c2129563484b988470e7a8cc3282e4a655d531f90dfddfd",
+      "renderer": "d829a0ca84594cc2f1d2134edeae6519d037b2e75a3ba9d6026884252b6d1e27",
+      "sha256": {
+        "topdown-upper-floor.png": "24fc0c93a30c3e9c67bfa27f3ef7da949b03f9ea569c6d06cfa22373d39556fb",
+        "topdown-upper-floor-labelled.png": "9132c7cd8098ad253edecb528b6ebd1f43a32a46e55e49cb40bc256a82a10a53"
+      }
+    }
+  },
+  "floor_plans": {
+    "floor-plan-lower.svg": {
+      "file": "floor-plan-lower.svg",
+      "state": "current",
+      "variant": null,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1"
+    },
+    "floor-plan-lower.png": {
+      "file": "floor-plan-lower.png",
+      "state": "current",
+      "variant": null,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1"
+    },
+    "floor-plan-upper.svg": {
+      "file": "floor-plan-upper.svg",
+      "state": "current",
+      "variant": null,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1"
+    },
+    "floor-plan-upper.png": {
+      "file": "floor-plan-upper.png",
+      "state": "current",
+      "variant": null,
+      "fingerprint": "407cd8f1cf807bd2f995b87170ea4901864d9a058d2ad6ca98b1fcc64ba7a8e1"
+    }
+  }
+}

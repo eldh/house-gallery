@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrance and interiors · Klippvägen 10</title>
+  <style>
+    body {
+      max-width: 1336px;
+      margin: auto;
+      padding: 0 20px 36px;
+      background: #faf9f6;
+      color: #202c27;
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 16px }
+    header { justify-content: space-between; padding: 18px 0 }
+    h1, h2 { margin: 0; font: 400 27px/1.2 Georgia, serif; letter-spacing: -.03em }
+    nav, figcaption { font-size: 14px }
+    a { color: #265446; text-underline-offset: 4px }
+    a:focus-visible { outline: 3px solid #a9501d; outline-offset: 4px }
+    section { border-top: 1px solid #dedfd8; padding: 28px 0; text-align: center }
+    p { margin: 8px auto 0; max-width: 70ch; color: #59645f }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 18px }
+    .pair figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0 }
+    .pair figure a { align-self: center }
+    figure { margin: 0 }
+    figure a { display: block }
+    img { display: block; width: 100%; height: auto; border-radius: 7px }
+    figcaption { margin-top: 9px; font-weight: 600 }
+    figcaption p { margin-top: 3px; font-weight: 400 }
+    .path { max-width: 920px; margin: 18px auto 0 }
+    @media (max-width: 680px) {
+      .pair { grid-template-columns: 1fr; gap: 24px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Klippvägen 10 · Entrance and interiors</h1>
+    <nav aria-label="Render galleries">
+      <a href="../current-state/renders/index.html">Current house gallery</a>
+      <a href="../new-state/renders/index.html">Planned house gallery</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Planned house</h2>
+      <div class="pair">
+        <figure>
+          <a href="../new-state/renders/room-10-d.png">
+            <img src="../new-state/renders/room-10-d.png" alt="White Superellips B612 table with six curved Sjuan chairs on chrome legs">
+          </a>
+          <figcaption>
+            Room 10 · Dining area
+            <p>Six white Sjuan chairs surround the white Superellips B612 table (150 × 100 × 72 cm).</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="../new-state/renders/room-03.png">
+            <img src="../new-state/renders/room-03.png" alt="View east along the two rows of ceiling lights in the family room">
+          </a>
+          <figcaption>
+            Room 3 · Family room
+            <p>The ceiling has two rows of eight recessed spotlights.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>Stair rail · Both layouts</h2>
+      <p>The white rail caps align with the entrance door handle, 99 cm above the upper floor. This height is an estimate from photo 18.</p>
+      <div class="pair">
+        <figure>
+          <a href="../../photo-18.jpg">
+            <img loading="lazy" src="../../photo-18.jpg" alt="Entrance door handle beside the white rail cap in the upper hall">
+          </a>
+          <figcaption>Photo 18</figcaption>
+        </figure>
+        <figure>
+          <a href="../current-state/renders/room-12-c.png">
+            <img loading="lazy" src="../current-state/renders/room-12-c.png" alt="Model of the upper stair rail and entrance door">
+          </a>
+          <figcaption>Room 12 · Current house</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>Entrance path · Both layouts</h2>
+      <p>The path runs due south from the centre of the bottom step through the hedge to the site boundary.</p>
+      <figure class="path">
+        <a href="../new-state/renders/view-entrance-south.png">
+          <img loading="lazy" src="../new-state/renders/view-entrance-south.png" alt="Straight path from the opening in the hedge to the entrance steps">
+        </a>
+        <figcaption>View from the south · Planned house</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
