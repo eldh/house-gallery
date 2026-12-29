@@ -32,6 +32,9 @@ def public_files():
         "controls.js",
         "physics.js",
         "visuals.js",
+        "daylight.js",
+        "finishes.js",
+        "floor-shadows.js",
         "vendor.js",
         "THREE-LICENSE.txt",
     ):

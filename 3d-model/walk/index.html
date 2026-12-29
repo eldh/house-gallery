@@ -126,17 +126,18 @@
           ><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
         >
         <span class="keys"
-          ><svg><use href="#mouse" /></svg> Look</span
+          ><svg><use href="#mouse" /></svg> Move mouse to look</span
         >
         <span class="keys"><kbd>E</kbd> Door</span>
         <span class="keys"><kbd>L</kbd> Lights</span>
-        <span id="release" class="keys"><kbd>Esc</kbd> Release mouse</span>
+        <button id="release" class="keys" data-action="pause">
+          <kbd>Esc</kbd><span>Pause look</span>
+        </button>
         <button data-action="play">
-          Click to explore
+          Lock pointer
           <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
         </button>
         <span class="touch">Drag left to move · Drag right to look</span>
-        <span class="drag">Drag to look</span>
       </footer>
     </div>
 

@@ -1,40 +1,7 @@
 import * as THREE from "./vendor.js";
-
-// Blender's node-based finishes do not all have glTF equivalents.
-// Retain the exported image textures and restore the missing base colours.
-const paint = {
-  "Wall panel - beige": 0xd3c4ac,
-  "Grey-green timber panel": 0x7d8b7c,
-  "White-painted brick": 0xf3ede2,
-  "Dark decking": 0x795948,
-  "Dark stained wood": 0x563e32,
-  "Wood (oiled)": 0xc28b5e,
-  Pine: 0xd7aa7b,
-  Beech: 0xc49365,
-  "Oak furniture": 0xb58257,
-  Mahogany: 0x74452e,
-  Walnut: 0x77523c,
-  "Cherry cabinets": 0x984f2b,
-  "Tan leather": 0xad784e,
-  "Rug - light": 0xdacdbb,
-  "Picture frame": 0x593a2c,
-  "Checked upholstery": 0x95836d,
-  "Microcement – charcoal": 0x30353d,
-  "Teal tiles": 0x457a78,
-  "Bathroom wall tiles": 0xe9e3da,
-  "Dusch - glazed red tiles": 0x9a4e39,
-  "Wall tiles - red-brown": 0x954535,
-  "Wall tiles - beige": 0xcbb998,
-  "Gaggenau – Onyx": 0x211c1a,
-  "Gaggenau – microwave screen": 0x151515,
-  Grass: 0x7d9958,
-  Foliage: 0x567340,
-  "Young leaves": 0x78914a,
-  "Hedge / foliage": 0x476037,
-  "Tree trunk": 0x6c5139,
-  Gravel: 0x9d9589,
-};
-const glaze = [0x193b2b, 0x1f4734, 0x224e39, 0x25543c, 0x285b42, 0x2d6149];
+import { createFloorShadows, floorShadowGLSL } from "./floor-shadows.js";
+import { createDaylight, daylightGLSL } from "./daylight.js";
+import { applyFinish, finishGLSL } from "./finishes.js";
 
 // A static occupancy volume covers the interior in 6.25 cm cells. Sample
 // coarser levels just outside each surface for diffuse contact shadows.
@@ -50,7 +17,12 @@ function occupancy(model) {
   const local = new THREE.Matrix4();
   model.updateMatrixWorld(true);
   model.traverse((mesh) => {
-    if (!mesh.isMesh || mesh.material.transmission || mesh.material.transparent)
+    if (
+      !mesh.visible ||
+      !mesh.isMesh ||
+      mesh.material.transmission ||
+      mesh.material.transparent
+    )
       return;
     if (
       /leaf|garden|trees|terrain|hedges|roof|foliage/i.test(
@@ -155,13 +127,28 @@ const fixtures = [
   [[6.2, 3.55]],
 ];
 
-function roomMap(roomAt) {
+function roomMap(roomAt, planned) {
+  // Positions of the two rows of recessed lamps in build_house.py.
+  const kitchen = [5.35, 6.75].flatMap((z) =>
+    [8.7, 9.77, 10.83, 11.9].map((x) => [x, z]),
+  );
+  const family = [5.5, 6.9].flatMap((z) =>
+    Array.from({ length: 8 }, (_, i) => [
+      5.11 + ((i + 0.5) * (15.62 - 5.11)) / 8,
+      z,
+    ]),
+  );
   const pixels = new Uint8Array(256 * 256 * 4);
   for (let i = 0; i < 256 * 256; i++) {
     const x = ((i % 256) + 0.5) / 16,
       z = ((Math.floor(i / 256) % 128) + 0.5) / 16;
     const room = roomAt(x, i < 32768 ? 1.62 : 4.37, -z) || 0;
-    const points = fixtures[room];
+    const points =
+      planned && room === 10 && x < 12.35
+        ? kitchen
+        : planned && room === 3
+          ? family
+          : fixtures[room];
     let best = Infinity,
       px = 0,
       pz = 0;
@@ -173,12 +160,7 @@ function roomMap(roomAt) {
         pz = cz;
       }
     }
-    const south = i < 32768 ? 0.18 : 0.95;
-    const daylight =
-      0.52 +
-      0.8 * Math.exp((z - 7.85) * 0.65) +
-      south * Math.exp((0.25 - z) * 0.65);
-    pixels.set([room, px * 16, pz * 28, Math.min(255, daylight * 170)], i * 4);
+    pixels.set([room, px * 16, pz * 28, 255], i * 4);
   }
   const map = new THREE.DataTexture(pixels, 256, 256);
   map.needsUpdate = true;
@@ -203,53 +185,63 @@ const lighting = `
   if (porch) id = 17;
   if (deck) id = 18;
   float on = switches[id];
-  float ao = 1.;
-  if (inside) {
-    vec3 uvw = (p * vec3(16.,16.,-16.) + vec3(0.,3.,5.)) / vec3(256.,96.,144.);
-    vec3 stepN = n * vec3(1.,1.,-1.) / vec3(256.,96.,144.);
-    float nearAO = textureLod(occupancy, uvw + stepN * 1.65, 1.).r;
-    float farAO = textureLod(occupancy, uvw + stepN * 3.2, 2.).r;
-    ao = max(.26, 1. - .76*nearAO - .96*farAO);
-  }
+  // Light from the sky reaches the room through the window field. The
+  // directional sun has its own shadow map and is already in outgoingLight.
   vec3 bulb = vec3(room.g*(255./16.), upper ? 4.93 : 2.2, -room.b*(255./28.));
   if (balcony) bulb = vec3(p.x,4.92,-8.95);
   if (porch) bulb = vec3(7.5,4.93,.48);
   if (deck) bulb = vec3(p.x,2.4,-8.6);
   vec3 delta = bulb - p;
   float radius2 = dot(delta,delta);
-  float spot = max(0.,dot(n,normalize(delta))) / (1. + 1.9*radius2);
-  float light = .37 + .08*n.y + spot*1.35;
+  vec3 toBulb = delta * inversesqrt(max(radius2,.001));
+  float spot = max(0.,dot(n,toBulb)) / (1. + 1.65*radius2);
+  float ao = 1.;
+  float shade = 1.;
+  vec4 field = vec4(0.);
+  if (inside) {
+    // Mip levels give a wider shadow as the distance to the blocker grows.
+    vec3 uvw = (p * vec3(16.,16.,-16.) + vec3(0.,3.,5.)) / vec3(256.,96.,144.);
+    vec3 cell = vec3(1.,1.,-1.) / vec3(256.,96.,144.);
+    float contact = textureLod(occupancy, uvw + cell*n*1.95, 1.).r;
+    float corner = textureLod(occupancy, uvw + cell*n*3.9, 2.).r;
+    float broad = textureLod(occupancy, uvw + cell*n*7.7, 3.).r;
+    ao = max(.22, 1. - .55*contact - .52*corner - .51*broad);
+    // Area light shadow under chairs, shelves, tables and cabinetry.
+    vec3 ray = cell * toBulb;
+    vec3 origin = uvw + cell*n*1.55;
+    float blocker = textureLod(occupancy, origin + ray*3., 1.).r;
+    blocker += textureLod(occupancy, origin + ray*6., 2.).r;
+    blocker += textureLod(occupancy, origin + ray*11., 2.5).r;
+    shade = exp(-2.8*blocker*smoothstep(.22,1.,radius2));
+    field = windowField(p,n);
+  }
+  // Recessed fixtures illuminate surfaces below them. Keep the ceiling
+  // free of seams where the nearest lamp changes.
+  shade = mix(1.,shade,smoothstep(.04,.44,delta.y));
+  float light = .265 + .042*n.y + spot * 1.45 * shade * smoothstep(.0,.45,toBulb.y);
   if (id == 10 && planned) {
-    // Indirect light from the shelf strips and three pendants.
-    vec2 strip = vec2(p.x-7.54, min(abs(p.y-4.245), abs(p.y-4.665)));
-    float led = exp(-10.*length(strip))*smoothstep(5.28,5.4,-p.z);
+    // The shelf strips shine down the tiled wall. Pendant light falls on the worktop.
+    float height = p.y < 4.25 ? 4.245 : 4.665;
+    float strip = length(vec2(p.x-7.54,p.y-height));
+    float led = exp(-7.*strip)*smoothstep(5.28,5.4,-p.z)*step(p.y,height+.005);
     vec2 pendant = plan - vec2(clamp(round((p.x-8.68)/1.106),0.,2.)*1.106+8.68,7.51);
-    light += led*4.8 + .65*exp(-3.5*dot(pendant,pendant))*max(n.y,0.);
+    light += .145 + led*12. + .90*exp(-3.5*dot(pendant,pendant))*max(n.y,0.);
   }
-  vec3 bounce = on * light * vec3(1.,.729,.49);
+  vec3 bounce = on * light * vec3(1.,.718,.46);
   if (id == 7 && planned) bounce *= vec3(.83,.88,1.8);
-  float window = inside ? room.a * 1.5 : 1.45;
-  vec3 natural = mix(vec3(.015,.028,.065), vec3(.94,.97,1.), day) * window;
-  vec3 albedo = diffuseColor.rgb;
-  if (finish == 3.) {
-    // Use the grain contrast and colour correction from kitchen_finishes.py.
-    albedo = (albedo - vec3(.54472,.24170,.08734))*vec3(.51,.55,.59) + vec3(.34191,.20156,.07227);
-  } else if (finish > 0.) {
-    vec2 uv = abs(n.y) > .72 ? p.xz : vec2(p.x + p.z,p.y);
-    if (finish == 1.) uv = uv*vec2(4.,.23);
-    float variation = texture2D(noiseMap,uv*.29).r + texture2D(noiseMap,uv*.041).r - 1.;
-    albedo *= 1. + variation*.31;
-  }
-  // Diffuse bounce for the room, plus highlights on metal and lacquer.
+  vec3 daylight = inside ? vec3(.235,.198,.16) + windowLight(field,n) : vec3(.83,.92,1.04);
+  vec3 natural = mix(vec3(.009,.017,.041)*(inside ? .45+field.w : 1.), daylight, day);
+  // A broad, soft reflection follows the direction of the visible panes.
   vec3 spec = reflect(normalize(p-cameraPosition), n);
-  float highlight = pow(max(dot(spec,normalize(delta)),0.), 18.)/(1.+radius2);
-  float reflection = .36 + .42*max(spec.y,0.) + .42*smoothstep(.72,.93,abs(spec.z));
-  vec3 ambient = natural * (.6+.16*n.y-.10*n.z) + bounce;
-  vec3 houseDiffuse = albedo * ambient * (1.-metalnessFactor*.62);
-  vec3 houseSpecular = (natural + bounce) * reflection * mix(vec3(.042), albedo, metalnessFactor)
-                * (1.-.75*roughnessFactor) + on*highlight*(1.-roughnessFactor)*.35;
-  outgoingLight = ao*(houseDiffuse + houseSpecular + outgoingLight - totalEmissiveRadiance)
-                + totalEmissiveRadiance * (inside ? on : 1.);
+  float gloss = 1.-roughnessFactor;
+  float highlight = pow(max(dot(spec,toBulb),0.), mix(6.,70.,gloss))/(1.+radius2);
+  float pane = pow(clamp(dot(spec,field.xyz)/(length(field.xyz)+.001),0.,1.),mix(1.,8.,gloss)) * field.w;
+  vec3 reflection = (.28+.32*max(spec.y,0.))*(natural + bounce) + vec3(.92,.97,1.)*day*2.85*pane;
+  vec3 reflectance = mix(vec3(.042), diffuseColor.rgb, metalnessFactor);
+  vec3 diffuse = diffuseColor.rgb * (natural + bounce) * (1.-metalnessFactor*.84);
+  diffuse *= (.73+.27*shade);
+  vec3 glints = reflectance * (reflection * (.10+.9*gloss) + on*highlight*gloss*shade*2.*smoothstep(.0,.3,delta.y));
+  outgoingLight = ao*floorShade(p)*(diffuse + glints) + outgoingLight - totalEmissiveRadiance*(inside ? 1.-on : 0.);
 `;
 
 function sky(scene, day) {
@@ -291,7 +283,7 @@ function sky(scene, day) {
   scene.add(mesh);
 }
 
-export function createVisuals(scene, model, state, roomAt) {
+export function createVisuals(scene, model, state, roomAt, renderer) {
   const pixels = new Uint8Array(256 * 256);
   let seed = 113;
   for (let i = 0; i < pixels.length; i++) {
@@ -307,18 +299,22 @@ export function createVisuals(scene, model, state, roomAt) {
 
   const day = { value: 1 };
   const switches = new Float32Array(19);
+  // Hide floor-plan labels in the walkthrough and its shadows.
+  for (const node of model.children)
+    if (/^Label_/.test(node.name)) node.visible = false;
+  const volume = occupancy(model);
+  const sunlight = createDaylight(scene, model, renderer, day, volume);
   const uniforms = {
+    ...sunlight.uniforms,
+    floorShadows: { value: createFloorShadows(model) },
     day,
     switches: { value: switches },
     planned: { value: state === "new" },
-    occupancy: { value: occupancy(model) },
-    roomMap: { value: roomMap(roomAt) },
+    occupancy: { value: volume },
+    roomMap: { value: roomMap(roomAt, state === "new") },
     noiseMap: { value: noise },
   };
   sky(scene, day);
-  const sun = new THREE.DirectionalLight(0xffefd9, 1);
-  sun.position.set(5, 8, -9);
-  scene.add(sun);
   const materials = new Set();
   model.traverse((mesh) => {
     if (!mesh.isMesh) return;
@@ -326,33 +322,7 @@ export function createVisuals(scene, model, state, roomAt) {
     if (materials.has(m)) return;
     materials.add(m);
     if (!m.isMeshStandardMaterial) return;
-    if (m.transmission || m.name === "GlassAlpha") {
-      m.transmission = 0;
-      m.transparent = true;
-      m.depthWrite = false;
-      m.side = THREE.FrontSide;
-      m.opacity = /stained/i.test(m.name)
-        ? 0.83
-        : /obscure|patterned/i.test(m.name)
-          ? 0.38
-          : 0.075;
-      m.color.set(0xd0e0e5);
-    }
-    if (m.name in paint && !m.map) m.color.set(paint[m.name]);
-    if (m.name.startsWith("Green glaze"))
-      m.color.setHex(glaze[Number(m.name.slice(-2)) - 1]);
-    m.emissiveIntensity = Math.min(m.emissiveIntensity, 4);
-    if (m.map) m.map.anisotropy = 4;
-    const wood =
-      !m.map &&
-      /wood|pine|timber|oak|beech|walnut|cherry|mahogany|veneer/i.test(m.name);
-    const finish = m.name.startsWith("Oak Fudge")
-      ? 3
-      : wood
-        ? 1
-        : /microcement|grass|foliage|gravel|green glaze/i.test(m.name)
-          ? 2
-          : 0;
+    const finish = applyFinish(m);
     m.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms, { finish: { value: finish } });
       shader.vertexShader =
@@ -369,22 +339,39 @@ export function createVisuals(scene, model, state, roomAt) {
         uniform float switches[19], day, finish;
         uniform bool planned;
       ` +
-        shader.fragmentShader.replace(
-          "#include <opaque_fragment>",
-          lighting + "\n#include <opaque_fragment>",
-        );
+        shader.fragmentShader
+          .replace(
+            "#include <tonemapping_fragment>",
+            "#include <tonemapping_fragment>\ngl_FragColor.rgb = pow(max(gl_FragColor.rgb,vec3(0.)),vec3(1.19))*1.085;",
+          )
+          .replace(
+            "#include <common>",
+            "#include <common>\n" +
+              daylightGLSL +
+              "\n" +
+              floorShadowGLSL +
+              "\n" +
+              finishGLSL,
+          )
+          .replace(
+            "#include <normal_fragment_maps>",
+            "#include <normal_fragment_maps>\ndiffuseColor.rgb = surfaceColor(diffuseColor.rgb, housePosition, inverseTransformDirection(normal, viewMatrix));",
+          )
+          .replace(
+            "#include <opaque_fragment>",
+            lighting + "\n#include <opaque_fragment>",
+          );
     };
   });
 
-  let first = true;
   return {
-    update(camera, night, lights, dt) {
-      const t = first ? 1 : 1 - Math.exp(-dt * 8);
+    update(night, lights, dt) {
+      // Set the cached layout to the active switches before its first frame.
+      const t = dt === undefined ? 1 : 1 - Math.exp(-dt * 8);
       day.value += ((night ? 0 : 1) - day.value) * t;
-      sun.intensity = day.value * 0.72;
+      sunlight.update();
       for (let i = 1; i < switches.length; i++)
         switches[i] += (Number(lights.has(i)) - switches[i]) * t;
-      first = false;
     },
   };
 }

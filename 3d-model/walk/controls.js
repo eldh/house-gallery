@@ -1,4 +1,5 @@
 const shortcuts = {
+  Escape: "pause",
   KeyE: "door",
   KeyL: "light",
   KeyN: "night",
@@ -21,32 +22,51 @@ const movement = new Set([
   "ArrowRight",
 ]);
 
-export async function requestLook(canvas) {
-  canvas.focus({ preventScroll: true });
-  if (matchMedia("(pointer: coarse)").matches) return;
-  try {
-    await canvas.requestPointerLock();
-  } catch {
-    document.body.classList.add("drag-only");
-  }
-}
+const mouseSensitivity = 0.003;
 
-export function bindControls(canvas, action) {
+export function bindControls(canvas, action, wake) {
   const keys = new Set();
   let yaw = 0,
     pitch = 0;
-  let stick, drag;
+  let stick, drag, hover;
+  let paused = false;
   const locked = () => document.pointerLockElement === canvas;
+
   function clear() {
     keys.clear();
-    stick = drag = null;
+    stick = drag = hover = null;
     yaw = pitch = 0;
   }
+
+  function turn(dx, dy, sensitivity = mouseSensitivity) {
+    yaw -= dx * sensitivity;
+    pitch -= dy * sensitivity;
+  }
+
   function look() {
     const delta = [yaw, pitch];
     yaw = pitch = 0;
     return delta;
   }
+
+  // Hover works without permission. A click allows turns past the screen edge.
+  async function lock() {
+    paused = false;
+    hover = null;
+    canvas.focus({ preventScroll: true });
+    if (!canvas.requestPointerLock || locked()) return;
+    try {
+      await canvas.requestPointerLock({ unadjustedMovement: true });
+    } catch (error) {
+      if (error.name !== "NotSupportedError") return;
+      try {
+        await canvas.requestPointerLock();
+      } catch {
+        // Keep hover active if the browser blocks pointer lock.
+      }
+    }
+  }
+
   window.addEventListener("keydown", (event) => {
     if (
       event.altKey ||
@@ -67,35 +87,41 @@ export function bindControls(canvas, action) {
   });
   window.addEventListener("keyup", (event) => keys.delete(event.code));
   window.addEventListener("blur", clear);
+  window.addEventListener("resize", clear);
   document.addEventListener("visibilitychange", clear);
   document.addEventListener("pointerlockchange", () => {
     clear();
-    if (locked()) document.body.classList.remove("drag-only");
+    paused = !locked();
+    wake();
   });
-  document.addEventListener("pointerlockerror", () =>
-    document.body.classList.add("drag-only"),
-  );
   document.addEventListener("mousemove", (event) => {
-    if (!locked()) return;
-    yaw -= event.movementX * 0.002;
-    pitch -= event.movementY * 0.002;
+    if (locked()) turn(event.movementX, event.movementY);
+  });
+  canvas.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") hover = null;
   });
   canvas.addEventListener("pointerdown", (event) => {
     if (locked() || event.button !== 0) return;
-    const touch = event.pointerType === "touch";
-    const pointer = {
-      id: event.pointerId,
-      x: event.clientX,
-      y: event.clientY,
-      touch,
-      moved: false,
-    };
+    if (event.pointerType === "mouse") {
+      action("play");
+      return;
+    }
+    const pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
     canvas.setPointerCapture(event.pointerId);
-    if (touch && event.clientX < innerWidth / 2) stick = pointer;
+    if (event.clientX < innerWidth / 2) stick = pointer;
     else drag = pointer;
   });
   canvas.addEventListener("pointermove", (event) => {
     if (locked()) return;
+    if (event.pointerType === "mouse") {
+      if (paused || !document.hasFocus()) return;
+      // Use CSS pixels outside pointer lock. Rebase after leaving the canvas,
+      // changing rooms, or using the controls so the view cannot jump.
+      if (hover)
+        turn(event.clientX - hover.clientX, event.clientY - hover.clientY);
+      hover = event;
+      return;
+    }
     if (event.pointerId === stick?.id) {
       const dx = event.clientX - stick.x,
         dy = event.clientY - stick.y;
@@ -112,10 +138,7 @@ export function bindControls(canvas, action) {
     if (event.pointerId !== drag?.id) return;
     const dx = event.clientX - drag.x,
       dy = event.clientY - drag.y;
-    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 3) return;
-    drag.moved = true;
-    yaw -= dx * 0.004;
-    pitch -= dy * 0.004;
+    turn(dx, dy, 0.004);
     drag.x = event.clientX;
     drag.y = event.clientY;
   });
@@ -124,18 +147,24 @@ export function bindControls(canvas, action) {
       for (const key of ["KeyW", "KeyA", "KeyS", "KeyD"]) keys.delete(key);
       stick = null;
     }
-    if (event.pointerId !== drag?.id) return;
-    if (event.type === "pointerup" && !drag.touch && !drag.moved)
-      action("play");
-    drag = null;
+    if (event.pointerId === drag?.id) drag = null;
   }
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
   canvas.addEventListener("lostpointercapture", release);
   return {
     keys,
-    get locked() {
-      return locked();
+    get mode() {
+      return locked() ? "locked" : paused ? "paused" : "hover";
+    },
+    lock,
+    togglePause() {
+      if (locked()) document.exitPointerLock();
+      else {
+        paused = !paused;
+        hover = null;
+        yaw = pitch = 0;
+      }
     },
     look,
     clear,

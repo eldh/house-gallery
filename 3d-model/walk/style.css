@@ -30,8 +30,7 @@ body {
 }
 [hidden],
 .symbols,
-.touch,
-.drag {
+.touch {
   display: none !important;
 }
 #view,
@@ -46,10 +45,6 @@ body {
   display: block;
   outline: none;
   touch-action: none;
-  cursor: grab;
-}
-#view:active {
-  cursor: grabbing;
 }
 #hud {
   pointer-events: none;
@@ -265,17 +260,14 @@ kbd {
   height: 16px;
   stroke-width: 2;
 }
-.locked [data-action="play"],
-.drag-only [data-action="play"],
-#hud:not(.locked) #release {
-  display: none;
+#release {
+  padding: 5px 7px;
 }
-.locked footer,
-.drag-only footer {
-  padding: 12px 18px;
+#hud:has([data-action="play"][hidden]) footer {
+  padding: 8px 12px;
 }
-.drag-only .drag {
-  display: block !important;
+#hud[data-look="paused"] #release {
+  color: var(--mint);
 }
 #loader {
   display: grid;

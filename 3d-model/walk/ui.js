@@ -11,7 +11,8 @@ const shortcuts = [
   ["Fullscreen", "F"],
   ["Reset position", "R"],
   ["Controls and rooms", "H"],
-  ["Release the mouse", "Esc"],
+  ["Turn past the screen edge", "Click scene"],
+  ["Pause or resume mouse look", "Esc"],
 ];
 
 export function createUI(action, rooms) {
@@ -86,7 +87,7 @@ export function createUI(action, rooms) {
     }
   });
 
-  function status({ room, planned, night, lit, locked, prompt }) {
+  function status({ room, planned, night, lit, look, prompt }) {
     const key = planned ? "plannedName" : "currentName";
     if (room && (previous.room !== room.id || planned !== previous.planned)) {
       $("#room").textContent = room[key] ?? room.name;
@@ -126,10 +127,14 @@ export function createUI(action, rooms) {
         : "Switch the lights on (L)";
       previous.lit = lit;
     }
-    if (locked !== previous.locked) {
-      hud.classList.toggle("locked", locked);
-      $("#aim").hidden = !locked;
-      previous.locked = locked;
+    if (look !== previous.look) {
+      hud.dataset.look = look;
+      $("#aim").hidden = look === "paused";
+      $("#release span").textContent =
+        look === "paused" ? "Resume look" : "Pause look";
+      $('[data-action="play"]').hidden =
+        look !== "hover" || !$("#view").requestPointerLock;
+      previous.look = look;
     }
     if (prompt !== previous.prompt) {
       door.hidden = !prompt;

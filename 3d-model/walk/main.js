@@ -2,7 +2,7 @@ import * as THREE from "./vendor.js";
 import { GLTFLoader } from "./vendor.js";
 import { rooms, roomAt } from "./rooms.js";
 import { createUI } from "./ui.js";
-import { bindControls, requestLook } from "./controls.js";
+import { bindControls } from "./controls.js";
 import { createPhysics } from "./physics.js";
 import { createVisuals } from "./visuals.js";
 
@@ -20,7 +20,7 @@ const cache = new Map();
 const loader = new GLTFLoader();
 const lights = new Set(rooms.map((room) => room.id));
 const ui = createUI(action, rooms);
-const controls = bindControls(canvas, action);
+const controls = bindControls(canvas, action, wake);
 const roomById = new Map(rooms.map((room) => [room.id, room]));
 const startRoom = Number(parameters.get("room")) || 10;
 
@@ -38,6 +38,12 @@ function wake() {
 
 function resize() {
   camera.aspect = innerWidth / innerHeight;
+  // Limit edge distortion during turns on wide screens.
+  const halfWidth = Math.tan(THREE.MathUtils.degToRad(48));
+  camera.fov = Math.min(
+    68,
+    2 * THREE.MathUtils.radToDeg(Math.atan(halfWidth / camera.aspect)),
+  );
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5, 1920 / innerWidth));
   renderer.setSize(innerWidth, innerHeight, false);
@@ -76,11 +82,12 @@ async function load(state) {
       scene.add(model);
       model.updateMatrixWorld(true);
       const physics = createPhysics(model, state);
-      const visuals = createVisuals(scene, model, state, roomAt);
+      const visuals = createVisuals(scene, model, state, roomAt, renderer);
       cache.set(state, { scene, physics, visuals, state });
     }
     const first = !house;
     house = cache.get(state);
+    house.visuals.update(night, lights);
     if (first) jump(startRoom);
     else house.physics.place(camera.position, eyeHeight);
     wake();
@@ -126,8 +133,11 @@ function action(name, value) {
   wake();
   const id = roomId();
   switch (name) {
+    case "pause":
+      controls.togglePause();
+      break;
     case "play":
-      requestLook(canvas);
+      controls.lock();
       break;
     case "door":
       if (!house.physics.interact(camera))
@@ -147,9 +157,9 @@ function action(name, value) {
       controls.clear();
       if (ui.isHelpOpen()) {
         ui.help(false);
-        if (resumeLook) requestLook(canvas);
+        if (resumeLook) controls.lock();
       } else {
-        resumeLook = controls.locked;
+        resumeLook = controls.mode === "locked";
         if (resumeLook) document.exitPointerLock();
         ui.help(true);
       }
@@ -169,7 +179,7 @@ function action(name, value) {
       break;
     case "jump":
       jump(value);
-      if (resumeLook) requestLook(canvas);
+      if (resumeLook) controls.lock();
       break;
     case "screenshot":
       screenshot();
@@ -218,13 +228,13 @@ function frame(time) {
   if (physics.update(dt, camera.position))
     ui.toast("Step aside to let the door move.");
   const id = roomId();
-  visuals.update(camera, night, lights, dt);
+  visuals.update(night, lights, dt);
   ui.status({
     room: roomById.get(id),
     planned: state === "new",
     night,
     lit: lights.has(id),
-    locked: controls.locked,
+    look: controls.mode,
     prompt: physics.target(camera),
   });
   renderer.render(scene, camera);
@@ -232,13 +242,12 @@ function frame(time) {
 
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1;
+  renderer.toneMapping = THREE.AgXToneMapping;
+  renderer.toneMappingExposure = 1.65;
   resize();
   window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", wake);
   canvas.addEventListener("webglcontextrestored", wake);
-  document.addEventListener("pointerlockchange", wake);
   load(parameters.get("state") === "current" ? "current" : "new");
   requestAnimationFrame(frame);
 } catch (error) {
