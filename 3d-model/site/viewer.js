@@ -131,6 +131,10 @@ function show(id) {
   const format = group === "plan" && files[drawing.value] ? drawing.value : "";
   if (group === "plan") drawing.value = format;
   const params = new URLSearchParams({ state, view: id });
+  // Browsers require HTTP to load the WebGL modules and 3D models.
+  const walk = location.protocol === "file:" ? "https://eldh.github.io/house-gallery/3d-model/walk/" : comparing ? "../walk/" : "walk/";
+  const roomNumber = Number(id.match(/^room-(\d+)/)?.[1]) || 10;
+  byId("walk").href = walk + "?" + new URLSearchParams({ state, room: roomNumber });
   if (format) params.set("drawing", format);
   if (area.value) params.set("floor", area.value);
   const empty = furniture.value === "empty";

@@ -82,6 +82,19 @@ kbd {
 }
 #search kbd, #dismiss { margin-left: auto }
 #list { overflow: auto; flex: 1; overscroll-behavior: contain }
+#walk {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 14px;
+  padding: 9px;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 550;
+}
+#walk:hover { background: #dfe1fb }
 footer {
   justify-content: space-between;
   padding: 10px 12px;

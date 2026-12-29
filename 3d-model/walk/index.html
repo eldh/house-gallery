@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+    <meta name="theme-color" content="#161b19" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161b19'/%3E%3Cpath d='M5 14 16 6l11 8M8 12v13h16V12m-10 13v-8h4v8' fill='none' stroke='%23bcf6d5' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>Klippvägen 10 · Walkthrough</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="view"
+      aria-label="First-person house walkthrough"
+      tabindex="0"
+    ></canvas>
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="house" viewBox="0 0 24 24">
+        <path d="M2 10.5 12 3l10 7.5M4.5 9v12h15V9M10 21v-8h4v8" />
+      </symbol>
+      <symbol id="mouse" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="7" />
+        <path d="M12 6v4" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.3" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+      </symbol>
+    </svg>
+
+    <div id="hud" hidden>
+      <header>
+        <button
+          class="glass place"
+          data-action="help"
+          title="Go to a room (H)"
+          aria-haspopup="dialog"
+        >
+          <svg><use href="#house" /></svg>
+          <span><strong id="room"></strong><small id="floor"></small></span>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <div class="glass tools">
+          <div class="states" role="group" aria-label="House">
+            <button data-model="current" title="Current house (P)">
+              Current
+            </button>
+            <button data-model="planned" title="Planned house (P)">
+              Planned
+            </button>
+          </div>
+          <span class="rule"></span>
+          <button data-action="night" aria-label="Night" aria-keyshortcuts="N">
+            <svg><use href="#sun" /></svg>
+          </button>
+          <button
+            data-action="light"
+            aria-label="Room lights"
+            aria-keyshortcuts="L"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4" />
+              <path class="filament" d="m10 9 2 2 2-2m-2 2v6" />
+            </svg>
+          </button>
+          <span class="rule"></span>
+          <button
+            data-action="screenshot"
+            title="Save screenshot (K)"
+            aria-label="Save screenshot"
+            aria-keyshortcuts="K"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M2 9a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"
+              />
+              <circle cx="12" cy="13" r="3.6" />
+            </svg>
+          </button>
+          <button
+            data-action="fullscreen"
+            title="Toggle fullscreen (F)"
+            aria-label="Toggle fullscreen"
+            aria-keyshortcuts="F"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />
+            </svg>
+          </button>
+          <button
+            data-action="help"
+            title="Controls and rooms (H)"
+            aria-label="Controls and rooms"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="H"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path
+                d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.1-1.5 2.4m0 3h.01"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div id="aim" hidden></div>
+      <button class="glass" id="interact" data-action="door" hidden>
+        <kbd>E</kbd><span></span>
+      </button>
+      <div id="toast" class="glass" role="status" hidden></div>
+      <footer class="glass">
+        <span class="keys"
+          ><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
+        >
+        <span class="keys"
+          ><svg><use href="#mouse" /></svg> Look</span
+        >
+        <span class="keys"><kbd>E</kbd> Door</span>
+        <span class="keys"><kbd>L</kbd> Lights</span>
+        <span id="release" class="keys"><kbd>Esc</kbd> Release mouse</span>
+        <button data-action="play">
+          Click to explore
+          <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+        </button>
+        <span class="touch">Drag left to move · Drag right to look</span>
+        <span class="drag">Drag to look</span>
+      </footer>
+    </div>
+
+    <section id="loader">
+      <div>
+        <svg><use href="#house" /></svg>
+        <h1>Klippvägen 10</h1>
+        <p role="status"><span>Loading the house</span><output>0%</output></p>
+        <progress max="1" value="0" aria-label="Model download"></progress>
+        <a href="../index.html" hidden>Return to the gallery</a>
+      </div>
+    </section>
+
+    <script>
+      if (location.protocol === "file:") {
+        document.querySelector("#loader p span").textContent =
+          "Open the walkthrough from a web server to load the 3D models.";
+        document.querySelector("#loader progress").hidden = true;
+        document.querySelector("#loader output").hidden = true;
+        const online = document.querySelector("#loader a");
+        online.href =
+          "https://eldh.github.io/house-gallery/3d-model/walk/" +
+          location.search;
+        online.textContent = "Open the online walkthrough →";
+        online.hidden = false;
+      }
+    </script>
+
+    <dialog aria-labelledby="title" class="glass">
+      <header>
+        <h2 id="title">Walkthrough</h2>
+        <button id="close" aria-label="Close" autofocus>
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </header>
+      <section>
+        <h3>Go to a room</h3>
+        <div id="rooms"></div>
+      </section>
+      <section>
+        <h3>Controls</h3>
+        <div id="bindings"></div>
+        <p class="touch">
+          Drag on the left to move. Drag on the right to look around. Tap the
+          door prompt to use a door.
+        </p>
+      </section>
+      <div class="links">
+        <a href="../index.html">← House gallery</a
+        ><button data-action="reset">Reset position</button>
+      </div>
+    </dialog>
+  </body>
+</html>

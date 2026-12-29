@@ -23,6 +23,19 @@ REDIRECT = """<!doctype html>
 
 
 def public_files():
+    for filename in (
+        "index.html",
+        "style.css",
+        "main.js",
+        "rooms.js",
+        "ui.js",
+        "controls.js",
+        "physics.js",
+        "visuals.js",
+        "vendor.js",
+        "THREE-LICENSE.txt",
+    ):
+        yield MODEL / "walk" / filename
     yield Path("floor-plan-02.jpg")
     for photo in gallery_site.photo_files(ROOT / MODEL).values():
         yield Path(photo.name)
@@ -65,9 +78,13 @@ def web_page(path):
     # The grid pages use an implicit head. All pages declare UTF-8 first.
     html = path.read_text(encoding="utf-8")
     charset = '<meta charset="utf-8">'
+    # Accept both forms of the void meta tags in the gallery and walkthrough.
+    for tag in (charset, ROBOTS):
+        html = html.replace(tag[:-1] + " />", tag)
     if charset not in html:
         raise ValueError(f"Missing charset in {path}")
-    html = html.replace(charset, charset + "\n" + ROBOTS, 1)
+    if ROBOTS not in html:
+        html = html.replace(charset, charset + "\n" + ROBOTS, 1)
     html = html.replace(' See the <a href="../../README.md">model notes</a>.', "")
     html = re.sub(r'<a href="[^"]+\.blend" download>Blender</a>', "", html)
     path.write_text(html, encoding="utf-8")
