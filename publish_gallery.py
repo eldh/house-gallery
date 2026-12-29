@@ -32,6 +32,8 @@ def public_files():
         "controls.js",
         "physics.js",
         "visuals.js",
+        "antialias.js",
+        "solar.js",
         "daylight.js",
         "finishes.js",
         "floor-shadows.js",

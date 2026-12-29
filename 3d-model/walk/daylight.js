@@ -142,29 +142,33 @@ export const daylightGLSL = `
   }
 `;
 
-export function createDaylight(scene, model, renderer, day, occupancy) {
+export function createDaylight(scene, model, renderer, occupancy) {
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const intensity = 7.7;
-  const sun = new THREE.DirectionalLight(0xffe6c6, intensity);
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  const midday = new THREE.Color(0xffe6c6);
+  const sunset = new THREE.Color(0xff9644);
+  const sun = new THREE.DirectionalLight(midday, 0);
   sun.target.position.set(7.95, 2.6, -4.5);
-  sun.position.copy(sun.target.position).add(new THREE.Vector3(5.7, 12.5, 17));
+  sun.position.copy(sun.target.position);
+  sun.position.z += 22;
   sun.castShadow = true;
   scene.add(sun, sun.target);
 
-  // The fixed frustum fits the house. Turning the camera cannot shift its
-  // texel grid. Update only when a door moves in this layout.
+  // Keep the shadow grid fixed to the house as the player turns. The
+  // horizontal extent covers the plan diagonal from every solar azimuth.
   const shadow = sun.shadow;
+  const halfWidth = 10.25;
   Object.assign(shadow.camera, {
-    left: -9.6,
-    right: 9.6,
-    top: 6,
-    bottom: -6,
+    left: -halfWidth,
+    right: halfWidth,
+    top: 4,
+    bottom: -4,
     near: 0.5,
-    far: 36,
+    far: 40,
   });
   shadow.camera.updateProjectionMatrix();
-  shadow.mapSize.set(3072, 1792);
+  shadow.mapSize.set(3072, 2048);
+  shadow.radius = 1.5;
   shadow.normalBias = 0.012;
   shadow.bias = -0.00006;
   shadow.autoUpdate = false;
@@ -186,10 +190,36 @@ export function createDaylight(scene, model, renderer, day, occupancy) {
       !node.material.transparent &&
       !/Trees|Round_trees|Hedges|Garden_shrubs/.test(name);
   });
+  const sunDirection = { value: new THREE.Vector3() };
   return {
-    uniforms: { windowVolume: { value: bakeWindows(model, occupancy) } },
-    update() {
-      sun.intensity = intensity * day.value;
+    uniforms: {
+      windowVolume: { value: bakeWindows(model, occupancy) },
+      sunDirection,
+    },
+    update({ direction, altitude }) {
+      if (!sunDirection.value.equals(direction)) {
+        sunDirection.value.copy(direction);
+        sun.intensity = 0;
+        if (altitude > 0) {
+          sun.position.copy(sun.target.position).addScaledVector(direction, 22);
+          sun.color
+            .copy(sunset)
+            .lerp(midday, THREE.MathUtils.smoothstep(altitude, 0, 27));
+          sun.intensity =
+            7.7 *
+            Math.sqrt(Math.min(1, direction.y / 0.52)) *
+            THREE.MathUtils.smoothstep(altitude, 0, 4);
+          // Project the building's height and depth onto the shadow plane.
+          const halfHeight =
+            3.5 * Math.hypot(direction.x, direction.z) +
+            halfWidth * direction.y;
+          shadow.camera.top = halfHeight;
+          shadow.camera.bottom = -halfHeight;
+          shadow.camera.updateProjectionMatrix();
+          shadow.needsUpdate = true;
+        }
+      }
+      if (!sun.intensity) return;
       for (const { node, previous } of doors) {
         if (!previous.equals(node.matrix)) {
           shadow.needsUpdate = true;

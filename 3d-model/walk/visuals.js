@@ -230,6 +230,11 @@ const lighting = `
   vec3 bounce = on * light * vec3(1.,.718,.46);
   if (id == 7 && planned) bounce *= vec3(.83,.88,1.8);
   vec3 daylight = inside ? vec3(.235,.198,.16) + windowLight(field,n) : vec3(.83,.92,1.04);
+  // The sky cools at dusk except near windows that face the setting sun.
+  float lowSun = 1.-smoothstep(.0,.48,sunDirection.y);
+  float facing = max(dot(field.xyz,sunDirection),0.);
+  daylight *= mix(vec3(1.),vec3(.75,.82,1.),lowSun);
+  daylight += vec3(.82,.36,.08)*lowSun*facing*facing*field.w;
   vec3 natural = mix(vec3(.009,.017,.041)*(inside ? .45+field.w : 1.), daylight, day);
   // A broad, soft reflection follows the direction of the visible panes.
   vec3 spec = reflect(normalize(p-cameraPosition), n);
@@ -244,13 +249,13 @@ const lighting = `
   outgoingLight = ao*floorShade(p)*(diffuse + glints) + outgoingLight - totalEmissiveRadiance*(inside ? 1.-on : 0.);
 `;
 
-function sky(scene, day) {
+function sky(scene, day, sunDirection) {
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 32, 16),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
-      uniforms: { day },
+      uniforms: { day, sunDirection },
       vertexShader: `
       varying vec3 direction;
       void main(){
@@ -262,16 +267,26 @@ function sky(scene, day) {
       fragmentShader: `
       varying vec3 direction;
       uniform float day;
+      uniform vec3 sunDirection;
       void main() {
         vec3 dir = normalize(direction);
         float h = pow(clamp(dir.y,0.,1.),.52);
         vec3 afternoon = mix(vec3(1.16,1.64,2.1),vec3(.11,.38,.84),h);
         vec3 dusk = mix(vec3(.028,.057,.127),vec3(.002,.006,.02),h);
+        vec3 skyColor = mix(dusk, afternoon, day);
+        float distanceToSun = length(dir-sunDirection);
+        float lowSun = 1.-smoothstep(.0,.48,sunDirection.y);
+        vec3 warmth = mix(vec3(1.,.92,.78),vec3(1.,.39,.09),lowSun);
+        skyColor += warmth * day * (3.*exp(-5.*distanceToSun) + lowSun*exp(-1.7*distanceToSun));
+        // Solar disc, 0.53 degrees across. Smooth its edge over one pixel.
+        float edge = max(.0001, .5*fwidth(distanceToSun));
+        float disc = 1.-smoothstep(.00465-edge,.00465+edge,distanceToSun);
+        skyColor += 12.*warmth*disc*smoothstep(-.00465,.00465,sunDirection.y);
         // Haze softens the transition between the edge of the lot and the sky.
         float ridge = -.016 + .012*sin(dir.x*18.+dir.z*4.) + .009*cos(dir.z*25.);
         float mist = smoothstep(ridge-.016,ridge+.014,dir.y);
         vec3 horizon = mix(vec3(.006,.011,.021), vec3(.22,.37,.45),day);
-        gl_FragColor = vec4(mix(horizon,mix(dusk, afternoon, day),mist),1.);
+        gl_FragColor = vec4(mix(horizon,skyColor,mist),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
@@ -303,7 +318,7 @@ export function createVisuals(scene, model, state, roomAt, renderer) {
   for (const node of model.children)
     if (/^Label_/.test(node.name)) node.visible = false;
   const volume = occupancy(model);
-  const sunlight = createDaylight(scene, model, renderer, day, volume);
+  const sunlight = createDaylight(scene, model, renderer, volume);
   const uniforms = {
     ...sunlight.uniforms,
     floorShadows: { value: createFloorShadows(model) },
@@ -314,7 +329,7 @@ export function createVisuals(scene, model, state, roomAt, renderer) {
     roomMap: { value: roomMap(roomAt, state === "new") },
     noiseMap: { value: noise },
   };
-  sky(scene, day);
+  sky(scene, day, uniforms.sunDirection);
   const materials = new Set();
   model.traverse((mesh) => {
     if (!mesh.isMesh) return;
@@ -338,6 +353,7 @@ export function createVisuals(scene, model, state, roomAt, renderer) {
         uniform sampler2D roomMap, noiseMap;
         uniform float switches[19], day, finish;
         uniform bool planned;
+        uniform vec3 sunDirection;
       ` +
         shader.fragmentShader
           .replace(
@@ -365,11 +381,11 @@ export function createVisuals(scene, model, state, roomAt, renderer) {
   });
 
   return {
-    update(night, lights, dt) {
+    update(solar, lights, dt) {
       // Set the cached layout to the active switches before its first frame.
       const t = dt === undefined ? 1 : 1 - Math.exp(-dt * 8);
-      day.value += ((night ? 0 : 1) - day.value) * t;
-      sunlight.update();
+      day.value = solar.day;
+      sunlight.update(solar);
       for (let i = 1; i < switches.length; i++)
         switches[i] += (Number(lights.has(i)) - switches[i]) * t;
     },

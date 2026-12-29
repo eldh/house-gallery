@@ -53,6 +53,40 @@
           <span><strong id="room"></strong><small id="floor"></small></span>
           <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
         </button>
+        <div
+          class="glass daylight"
+          role="group"
+          aria-label="Sunlight in Uppsala"
+        >
+          <label for="time">
+            <strong id="clock"></strong>
+            <small>Uppsala</small>
+          </label>
+          <input
+            id="time"
+            type="range"
+            min="0"
+            max="1435"
+            step="5"
+            aria-label="Time of day in Uppsala"
+            aria-keyshortcuts="T"
+            title="Local time in Uppsala (T)"
+          />
+          <div class="season">
+            <input
+              id="date"
+              type="date"
+              min="1900-01-01"
+              max="2100-12-31"
+              required
+              aria-label="Date in Uppsala"
+            />
+            <small
+              id="altitude"
+              title="Sun elevation above the horizon"
+            ></small>
+          </div>
+        </div>
         <div class="glass tools">
           <div class="states" role="group" aria-label="House">
             <button data-model="current" title="Current house (P)">
@@ -125,16 +159,17 @@
         <span class="keys"
           ><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
         >
-        <span class="keys"
-          ><svg><use href="#mouse" /></svg> Move mouse to look</span
-        >
+        <span class="keys" id="look-hint" hidden>
+          <svg><use href="#mouse" /></svg><span></span>
+        </span>
         <span class="keys"><kbd>E</kbd> Door</span>
         <span class="keys"><kbd>L</kbd> Lights</span>
-        <button id="release" class="keys" data-action="pause">
-          <kbd>Esc</kbd><span>Pause look</span>
-        </button>
+        <span class="keys"><kbd>T</kbd> Time</span>
+        <span id="release" class="keys" hidden>
+          <kbd>Esc</kbd> Release mouse
+        </span>
         <button data-action="play">
-          Lock pointer
+          Click to look around
           <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
         </button>
         <span class="touch">Drag left to move · Drag right to look</span>
@@ -182,7 +217,7 @@
         <div id="bindings"></div>
         <p class="touch">
           Drag on the left to move. Drag on the right to look around. Tap the
-          door prompt to use a door.
+          door prompt to use a door. Use the slider to change the local time.
         </p>
       </section>
       <div class="links">

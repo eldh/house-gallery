@@ -2,17 +2,19 @@ const $ = (selector) => document.querySelector(selector);
 const shortcuts = [
   ["Move", "W A S D"],
   ["Run", "Shift"],
+  ["Start mouse look", "Click scene"],
   ["Look around", "Mouse / ↑ ↓ ← →"],
+  ["Release the mouse", "Esc"],
   ["Open or close a door", "E"],
   ["Room lights", "L"],
+  ["Focus the time slider", "T"],
+  ["Shift time by 15 minutes", "[  ]"],
   ["Day or night", "N"],
   ["Current or planned", "P"],
   ["Save a screenshot", "K"],
   ["Fullscreen", "F"],
   ["Reset position", "R"],
   ["Controls and rooms", "H"],
-  ["Turn past the screen edge", "Click scene"],
-  ["Pause or resume mouse look", "Esc"],
 ];
 
 export function createUI(action, rooms) {
@@ -24,6 +26,8 @@ export function createUI(action, rooms) {
   const models = document.querySelectorAll("[data-model]");
   const door = $("#interact");
   const message = $("#toast");
+  const time = $("#time");
+  const calendar = $("#date");
   const previous = {};
   const roomButtons = new Map();
   let toastTimer;
@@ -60,6 +64,22 @@ export function createUI(action, rooms) {
     if (!open && panel.open) panel.close();
   }
 
+  const focusTime = () => time.focus({ preventScroll: true });
+  time.oninput = () => action("time", time.valueAsNumber);
+  time.onpointerup = () => time.blur();
+  calendar.onchange = () => {
+    if (calendar.validity.valid) action("date", calendar.value);
+  };
+  calendar.onblur = () => {
+    if (!calendar.validity.valid) calendar.value = previous.date;
+  };
+  time.onkeydown = (event) => {
+    if (event.key === "Escape" || event.key === "Enter") {
+      event.preventDefault();
+      $("#view").focus({ preventScroll: true });
+    }
+  };
+
   $("#close").onclick = () => help(false);
   panel.addEventListener("keydown", (event) => {
     if (
@@ -87,7 +107,34 @@ export function createUI(action, rooms) {
     }
   });
 
-  function status({ room, planned, night, lit, look, prompt }) {
+  function status({
+    room,
+    planned,
+    night,
+    lit,
+    look,
+    prompt,
+    date,
+    minutes,
+    altitude,
+  }) {
+    if (date !== previous.date) {
+      calendar.value = date;
+      previous.date = date;
+    }
+    if (minutes !== previous.minutes) {
+      const hour = String(Math.floor(minutes / 60)).padStart(2, "0");
+      const minute = String(minutes % 60).padStart(2, "0");
+      const label = `${hour}:${minute}`;
+      time.value = minutes;
+      time.setAttribute("aria-valuetext", label);
+      $("#clock").textContent = label;
+      previous.minutes = minutes;
+    }
+    if (altitude !== previous.altitude) {
+      $("#altitude").textContent = `Sun ${Math.round(altitude)}°`;
+      previous.altitude = altitude;
+    }
     const key = planned ? "plannedName" : "currentName";
     if (room && (previous.room !== room.id || planned !== previous.planned)) {
       $("#room").textContent = room[key] ?? room.name;
@@ -129,12 +176,17 @@ export function createUI(action, rooms) {
     }
     if (look !== previous.look) {
       hud.dataset.look = look;
-      $("#aim").hidden = look === "paused";
-      $("#release span").textContent =
-        look === "paused" ? "Resume look" : "Pause look";
-      $('[data-action="play"]').hidden =
-        look !== "hover" || !$("#view").requestPointerLock;
+      $("#look-hint").hidden = look === "paused";
+      $("#look-hint span").textContent =
+        look === "fallback" ? "Drag to look" : "Look";
+      $("#release").hidden = look !== "locked";
+      $('[data-action="play"]').hidden = look !== "paused";
       previous.look = look;
+    }
+    const aiming = look === "locked" && !!prompt;
+    if (aiming !== previous.aiming) {
+      $("#aim").hidden = !aiming;
+      previous.aiming = aiming;
     }
     if (prompt !== previous.prompt) {
       door.hidden = !prompt;
@@ -172,5 +224,13 @@ export function createUI(action, rooms) {
     }, 2100);
   }
 
-  return { status, loading, error, toast, help, isHelpOpen: () => panel.open };
+  return {
+    status,
+    loading,
+    error,
+    toast,
+    help,
+    focusTime,
+    isHelpOpen: () => panel.open,
+  };
 }

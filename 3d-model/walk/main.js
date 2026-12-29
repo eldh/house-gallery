@@ -4,6 +4,8 @@ import { rooms, roomAt } from "./rooms.js";
 import { createUI } from "./ui.js";
 import { bindControls } from "./controls.js";
 import { createPhysics } from "./physics.js";
+import { createAntialias } from "./antialias.js";
+import { solarPosition } from "./solar.js";
 import { createVisuals } from "./visuals.js";
 
 const canvas = document.querySelector("#view");
@@ -12,8 +14,8 @@ const eyeHeight = 1.62;
 const camera = new THREE.PerspectiveCamera(
   68,
   innerWidth / innerHeight,
-  0.035,
-  140,
+  0.075,
+  100,
 );
 camera.rotation.order = "YXZ";
 const cache = new Map();
@@ -24,7 +26,21 @@ const controls = bindControls(canvas, action, wake);
 const roomById = new Map(rooms.map((room) => [room.id, room]));
 const startRoom = Number(parameters.get("room")) || 10;
 
-let night = parameters.get("night") === "1";
+const today = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Stockholm",
+}).format(new Date());
+const calendar = document.querySelector("#date");
+calendar.value = parameters.get("date") || today;
+let date = calendar.validity.valid ? calendar.value : today;
+const startTime = /^(?:[01]\d|2[0-3]):[0-5]\d$/.exec(parameters.get("time"));
+let minutes = parameters.get("night") === "1" ? 0 : 720;
+if (startTime) {
+  const [h, m] = startTime[0].split(":").map(Number);
+  minutes = 60 * h + 5 * Math.floor(m / 5);
+}
+let solar = solarPosition(date, minutes);
+let daytime = solar.altitude >= 0 ? minutes : 720;
+let aa;
 let renderer;
 let house;
 let loading = false;
@@ -45,8 +61,7 @@ function resize() {
     2 * THREE.MathUtils.radToDeg(Math.atan(halfWidth / camera.aspect)),
   );
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5, 1920 / innerWidth));
-  renderer.setSize(innerWidth, innerHeight, false);
+  aa.resize(innerWidth, innerHeight);
   wake();
 }
 
@@ -87,7 +102,7 @@ async function load(state) {
     }
     const first = !house;
     house = cache.get(state);
-    house.visuals.update(night, lights);
+    house.visuals.update(solar, lights);
     if (first) jump(startRoom);
     else house.physics.place(camera.position, eyeHeight);
     wake();
@@ -113,10 +128,12 @@ function screenshot() {
     "klippvagen",
     house.state,
     "room-" + roomId(),
-    night ? "night" : "day",
+    date,
+    String(Math.floor(minutes / 60)).padStart(2, "0") +
+      String(minutes % 60).padStart(2, "0"),
     Date.now(),
   ].join("-");
-  renderer.render(house.scene, camera);
+  aa.render(house.scene, camera, true);
   canvas.toBlob((blob) => {
     if (!blob) return ui.toast("Could not save the screenshot.");
     const link = document.createElement("a");
@@ -128,13 +145,22 @@ function screenshot() {
   }, "image/png");
 }
 
+function setTime(value) {
+  minutes = (value + 1440) % 1440;
+  solar = solarPosition(date, minutes);
+  if (solar.altitude >= 0) daytime = minutes;
+}
+
 function action(name, value) {
   if (loading || !house) return;
   wake();
   const id = roomId();
   switch (name) {
     case "pause":
-      controls.togglePause();
+      controls.release();
+      break;
+    case "lockError":
+      ui.toast("Mouse capture unavailable. Drag to the edge to keep turning.");
       break;
     case "play":
       controls.lock();
@@ -146,8 +172,24 @@ function action(name, value) {
     case "state":
       load(house.state === "new" ? "current" : "new");
       break;
+    case "focusTime":
+      controls.release();
+      ui.focusTime();
+      break;
+    case "date":
+      date = value;
+      daytime = 720;
+      setTime(minutes);
+      break;
+    case "time":
+      setTime(value);
+      break;
+    case "earlier":
+    case "later":
+      setTime(minutes + (name === "earlier" ? -15 : 15));
+      break;
     case "night":
-      night = !night;
+      setTime(solar.altitude < 0 ? daytime : 0);
       break;
     case "light":
       if (lights.has(id)) lights.delete(id);
@@ -160,7 +202,7 @@ function action(name, value) {
         if (resumeLook) controls.lock();
       } else {
         resumeLook = controls.mode === "locked";
-        if (resumeLook) document.exitPointerLock();
+        if (resumeLook) controls.release();
         ui.help(true);
       }
       break;
@@ -191,12 +233,12 @@ function frame(time) {
   requestAnimationFrame(frame);
   if (!house || loading || document.hidden) return;
   const { keys } = controls;
-  const [yaw, pitch] = controls.look();
+  const dt = Math.min(0.08, (time - lastFrame) / 1000);
+  lastFrame = time;
+  const [yaw, pitch] = controls.look(dt);
   if (keys.size || yaw || pitch) wake();
   // Keep the last frame on screen until the controls or the scene change.
   if (remaining <= 0) return;
-  const dt = Math.min(0.08, (time - lastFrame) / 1000);
-  lastFrame = time;
   // Match the door animation's time step on slower GPUs.
   remaining -= Math.min(dt, 0.04);
   const { physics, visuals, scene, state } = house;
@@ -228,20 +270,24 @@ function frame(time) {
   if (physics.update(dt, camera.position))
     ui.toast("Step aside to let the door move.");
   const id = roomId();
-  visuals.update(night, lights, dt);
+  visuals.update(solar, lights, dt);
   ui.status({
     room: roomById.get(id),
     planned: state === "new",
-    night,
+    night: solar.altitude < 0,
+    altitude: solar.altitude,
+    date,
+    minutes,
     lit: lights.has(id),
     look: controls.mode,
     prompt: physics.target(camera),
   });
-  renderer.render(scene, camera);
+  aa.render(scene, camera, remaining <= 0);
 }
 
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  aa = createAntialias(renderer);
   renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = 1.65;
   resize();

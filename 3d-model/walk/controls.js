@@ -3,6 +3,9 @@ const shortcuts = {
   KeyE: "door",
   KeyL: "light",
   KeyN: "night",
+  KeyT: "focusTime",
+  BracketLeft: "earlier",
+  BracketRight: "later",
   KeyP: "state",
   KeyK: "screenshot",
   KeyF: "fullscreen",
@@ -28,13 +31,15 @@ export function bindControls(canvas, action, wake) {
   const keys = new Set();
   let yaw = 0,
     pitch = 0;
-  let stick, drag, hover;
-  let paused = false;
+  let stick, drag;
+  let requesting = false;
+  let fallback = false;
+  let reported = false;
   const locked = () => document.pointerLockElement === canvas;
 
   function clear() {
     keys.clear();
-    stick = drag = hover = null;
+    stick = drag = null;
     yaw = pitch = 0;
   }
 
@@ -43,28 +48,47 @@ export function bindControls(canvas, action, wake) {
     pitch -= dy * sensitivity;
   }
 
-  function look() {
+  function look(dt) {
+    // When pointer lock fails, keep turning while the drag reaches an edge.
+    if (drag?.mouse && fallback) {
+      const left = Math.max(0, 1 - drag.x / 35);
+      const right = Math.max(0, 1 - (innerWidth - drag.x) / 35);
+      yaw += Math.max(-1, Math.min(1, left - right)) * dt * 2.4;
+    }
     const delta = [yaw, pitch];
     yaw = pitch = 0;
     return delta;
   }
 
-  // Hover works without permission. A click allows turns past the screen edge.
-  async function lock() {
-    paused = false;
-    hover = null;
-    canvas.focus({ preventScroll: true });
-    if (!canvas.requestPointerLock || locked()) return;
-    try {
-      await canvas.requestPointerLock({ unadjustedMovement: true });
-    } catch (error) {
-      if (error.name !== "NotSupportedError") return;
-      try {
-        await canvas.requestPointerLock();
-      } catch {
-        // Keep hover active if the browser blocks pointer lock.
-      }
+  function lockError() {
+    // A browser can both reject the promise and fire pointerlockerror.
+    if (!requesting) return;
+    requesting = false;
+    fallback = true;
+    if (!reported) {
+      reported = true;
+      action("lockError");
     }
+    wake();
+  }
+
+  async function lock() {
+    if (locked() || requesting) return;
+    canvas.focus({ preventScroll: true });
+    requesting = true;
+    if (!canvas.requestPointerLock) return lockError();
+    try {
+      await canvas.requestPointerLock();
+    } catch {
+      lockError();
+    }
+  }
+
+  function release() {
+    requesting = fallback = false;
+    clear();
+    if (locked()) document.exitPointerLock();
+    wake();
   }
 
   window.addEventListener("keydown", (event) => {
@@ -74,7 +98,11 @@ export function bindControls(canvas, action, wake) {
       event.ctrlKey ||
       event.defaultPrevented ||
       document.querySelector("dialog[open]") ||
-      event.target.closest("input,textarea,select,[contenteditable]")
+      event.target.closest(
+        "input:not(#time),textarea,select,[contenteditable]",
+      ) ||
+      (event.target.id === "time" &&
+        (event.code.startsWith("Arrow") || event.code === "Escape"))
     )
       return;
     if (movement.has(event.code)) {
@@ -82,46 +110,48 @@ export function bindControls(canvas, action, wake) {
       keys.add(event.code);
     } else if (shortcuts[event.code]) {
       event.preventDefault();
-      if (!event.repeat) action(shortcuts[event.code]);
+      if (
+        !event.repeat ||
+        event.code === "BracketLeft" ||
+        event.code === "BracketRight"
+      )
+        action(shortcuts[event.code]);
     }
   });
   window.addEventListener("keyup", (event) => keys.delete(event.code));
   window.addEventListener("blur", clear);
   window.addEventListener("resize", clear);
   document.addEventListener("visibilitychange", clear);
+  document.addEventListener("pointerlockerror", lockError);
   document.addEventListener("pointerlockchange", () => {
+    // A menu may have opened while the permission prompt was active.
+    if (locked() && !requesting) return release();
+    requesting = fallback = false;
     clear();
-    paused = !locked();
     wake();
   });
   document.addEventListener("mousemove", (event) => {
     if (locked()) turn(event.movementX, event.movementY);
   });
-  canvas.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse") hover = null;
-  });
   canvas.addEventListener("pointerdown", (event) => {
     if (locked() || event.button !== 0) return;
-    if (event.pointerType === "mouse") {
+    const mouse = event.pointerType === "mouse";
+    if (mouse && !fallback) {
       action("play");
-      return;
+      if (!fallback) return;
     }
-    const pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    const pointer = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      mouse,
+    };
     canvas.setPointerCapture(event.pointerId);
-    if (event.clientX < innerWidth / 2) stick = pointer;
+    if (!mouse && event.clientX < innerWidth / 2) stick = pointer;
     else drag = pointer;
   });
   canvas.addEventListener("pointermove", (event) => {
     if (locked()) return;
-    if (event.pointerType === "mouse") {
-      if (paused || !document.hasFocus()) return;
-      // Use CSS pixels outside pointer lock. Rebase after leaving the canvas,
-      // changing rooms, or using the controls so the view cannot jump.
-      if (hover)
-        turn(event.clientX - hover.clientX, event.clientY - hover.clientY);
-      hover = event;
-      return;
-    }
     if (event.pointerId === stick?.id) {
       const dx = event.clientX - stick.x,
         dy = event.clientY - stick.y;
@@ -138,34 +168,27 @@ export function bindControls(canvas, action, wake) {
     if (event.pointerId !== drag?.id) return;
     const dx = event.clientX - drag.x,
       dy = event.clientY - drag.y;
-    turn(dx, dy, 0.004);
+    turn(dx, dy, drag.mouse ? mouseSensitivity : 0.004);
     drag.x = event.clientX;
     drag.y = event.clientY;
   });
-  function release(event) {
+  function endDrag(event) {
     if (event.pointerId === stick?.id) {
       for (const key of ["KeyW", "KeyA", "KeyS", "KeyD"]) keys.delete(key);
       stick = null;
     }
     if (event.pointerId === drag?.id) drag = null;
   }
-  canvas.addEventListener("pointerup", release);
-  canvas.addEventListener("pointercancel", release);
-  canvas.addEventListener("lostpointercapture", release);
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("lostpointercapture", endDrag);
   return {
     keys,
     get mode() {
-      return locked() ? "locked" : paused ? "paused" : "hover";
+      return locked() ? "locked" : fallback ? "fallback" : "paused";
     },
     lock,
-    togglePause() {
-      if (locked()) document.exitPointerLock();
-      else {
-        paused = !paused;
-        hover = null;
-        yaw = pitch = 0;
-      }
-    },
+    release,
     look,
     clear,
   };

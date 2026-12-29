@@ -81,6 +81,7 @@ a:hover {
   background-color: #ffffff1a;
 }
 button:focus-visible,
+input:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--mint);
   outline-offset: 3px;
@@ -149,6 +150,46 @@ strong {
 small {
   color: var(--muted);
   font-size: 12px;
+}
+.daylight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px;
+  flex: 0 1 420px;
+  min-width: 290px;
+  pointer-events: auto;
+  font-variant-numeric: tabular-nums;
+}
+#time {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+  touch-action: none;
+}
+.daylight label {
+  cursor: pointer;
+}
+#date {
+  display: block;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 0;
+  border: none;
+  width: 116px;
+}
+#date::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.8;
+}
+#altitude {
+  padding-left: 2px;
 }
 .tools {
   padding: 6px;
@@ -265,9 +306,6 @@ kbd {
 }
 #hud:has([data-action="play"][hidden]) footer {
   padding: 8px 12px;
-}
-#hud[data-look="paused"] #release {
-  color: var(--mint);
 }
 #loader {
   display: grid;
@@ -391,6 +429,16 @@ dialog section,
   padding: 6px 9px;
   color: var(--mint);
 }
+@media (max-width: 1000px) {
+  #hud header {
+    flex-wrap: wrap;
+  }
+  .daylight {
+    order: 1;
+    flex-basis: min(100%, 380px);
+    min-width: 0;
+  }
+}
 @media (max-width: 740px) {
   #hud {
     padding: max(12px, env(safe-area-inset-top)) 12px;
@@ -421,8 +469,12 @@ dialog section,
     padding: 6px;
     gap: 10px;
   }
-  .keys:not(#release) {
+  .keys:not(#release):not(#look-hint) {
     display: none;
+  }
+  .daylight {
+    padding: 5px 10px;
+    gap: 9px;
   }
 }
 @media (max-width: 540px) {
